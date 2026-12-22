@@ -41,7 +41,7 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
                 <CalendarDays size={19} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-emerald-950 break-words">{e.title || "Untitled event"}</p>
+                <p className="font-medium text-emerald-950 break-words">{e.title || "Untitled event"}</p>
                 <p className="text-xs text-stone-500 mt-0.5">{e.date || "No date"}</p>
               </div>
             </div>
@@ -49,7 +49,7 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
               <button
                 type="button"
                 onClick={() => onSelect(e)}
-                className="mt-3 min-h-11 w-full rounded-lg bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800"
+                className="mt-3 min-h-11 w-full rounded-lg bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800"
               >
                 Mark Attendance
               </button>
@@ -70,7 +70,7 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
         </table>
       </div>
 
-      <h3 className="font-semibold text-emerald-900 text-base mb-3 flex items-center gap-1.5"><ClipboardList size={14} /> Attendance History</h3>
+      <h3 className="font-medium text-emerald-900 text-base mb-3 flex items-center gap-1.5"><ClipboardList size={14} /> Attendance History</h3>
       {history.length === 0 ? (
         <p className="text-sm text-stone-400">No attendance recorded yet.</p>
       ) : (
@@ -80,7 +80,7 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
               <MobileCard key={h.id} onClick={() => onViewHistory(events.find(e => e.id === h.id))}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-emerald-950 break-words">{h.title || "Untitled event"}</p>
+                    <p className="font-medium text-emerald-950 break-words">{h.title || "Untitled event"}</p>
                     <p className="text-xs text-stone-500 mt-0.5">{h.date || "No date"}</p>
                   </div>
                   <ChevronRight size={18} className="text-stone-300 shrink-0" />
@@ -89,7 +89,7 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
                   <div><p className="text-xs text-stone-400">Present</p><Badge tone="present">{h.present}</Badge></div>
                   <div><p className="text-xs text-stone-400">Absent</p><Badge tone="absent">{h.absent}</Badge></div>
                   <div><p className="text-xs text-stone-400">Excused</p><Badge tone="excused">{h.excused}</Badge></div>
-                  <div><p className="text-xs text-stone-400">Rate</p><p className="text-sm font-bold text-emerald-700">{h.rate}%</p></div>
+                  <div><p className="text-xs text-stone-400">Rate</p><p className="text-sm font-semibold text-emerald-700">{h.rate}%</p></div>
                 </div>
               </MobileCard>
             ))}
@@ -105,7 +105,7 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
                   <td className="p-3 text-center"><Badge tone="present">{h.present}</Badge></td>
                   <td className="p-3 text-center"><Badge tone="absent">{h.absent}</Badge></td>
                   <td className="p-3 text-center"><Badge tone="excused">{h.excused}</Badge></td>
-                  <td className="p-3 text-center font-semibold text-emerald-700">{h.rate}%</td>
+                  <td className="p-3 text-center font-medium text-emerald-700">{h.rate}%</td>
                 </tr>
               ))}</tbody>
             </table>
@@ -137,7 +137,7 @@ export function AttendanceHistoryDetail({ event, members, record, noteRecord, on
         {rows.map((r) => (
           <MobileCard key={r.id}>
             <div className="flex items-start justify-between gap-3">
-              <p className="font-semibold text-emerald-950 break-words">{r.name}</p>
+              <p className="font-medium text-emerald-950 break-words">{r.name}</p>
               <Badge tone={r.status}>{r.status}</Badge>
             </div>
             <MobileFields>
@@ -215,8 +215,8 @@ export function AttendanceMark({ event, members, record, noteRecord, onBack, onS
       <p className="text-xs text-stone-500 mb-4 tabular-nums">{presentCount}/{total} marked present ({rate}%)</p>
 
       <div className="grid grid-cols-2 gap-2 mb-3 sm:flex">
-        <button onClick={() => markAll("present")} className="min-h-11 text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg hover:bg-emerald-100">Mark All Present</button>
-        <button onClick={() => markAll("absent")} className="min-h-11 text-xs font-semibold bg-rose-50 text-rose-700 px-3 py-2 rounded-lg hover:bg-rose-100">Mark All Absent</button>
+        <button onClick={() => markAll("present")} className="min-h-11 text-xs font-medium bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg hover:bg-emerald-100">Mark All Present</button>
+        <button onClick={() => markAll("absent")} className="min-h-11 text-xs font-medium bg-rose-50 text-rose-700 px-3 py-2 rounded-lg hover:bg-rose-100">Mark All Absent</button>
       </div>
 
       {saved && <div className="bg-emerald-50 text-emerald-700 text-sm rounded-lg p-2.5 mb-3 flex items-center gap-1.5"><Check size={14} /> Attendance saved!</div>}
@@ -234,7 +234,7 @@ export function AttendanceMark({ event, members, record, noteRecord, onBack, onS
                 <MobileCard key={m.id}>
                   <div className="flex items-center gap-3">
                     <MemberAvatar member={m} size={36} />
-                    <p className="min-w-0 flex-1 font-semibold text-emerald-950 break-words">{m.name || "Unknown member"}</p>
+                    <p className="min-w-0 flex-1 font-medium text-emerald-950 break-words">{m.name || "Unknown member"}</p>
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-1.5">
                     {statusOptions.map((opt) => {
@@ -245,7 +245,7 @@ export function AttendanceMark({ event, members, record, noteRecord, onBack, onS
                           type="button"
                           onClick={() => setStatus(m.id, opt.key)}
                           aria-pressed={selected}
-                          className={`min-h-11 rounded-lg border text-xs font-semibold transition ${statusButtonCls(opt.key, selected)}`}
+                          className={`min-h-11 rounded-lg border text-xs font-medium transition ${statusButtonCls(opt.key, selected)}`}
                         >
                           {opt.label}
                         </button>
@@ -291,7 +291,7 @@ export function AttendanceMark({ event, members, record, noteRecord, onBack, onS
           <button
             onClick={handleSave}
             disabled={busy}
-            className={`hidden lg:inline-flex mt-4 min-h-11 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-lg ${submittingCls}`}
+            className={`hidden lg:inline-flex mt-4 min-h-11 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium px-4 py-2 rounded-lg ${submittingCls}`}
           >
             {busy ? "Saving…" : saved ? "Saved!" : "Save Attendance"}
           </button>
@@ -302,13 +302,13 @@ export function AttendanceMark({ event, members, record, noteRecord, onBack, onS
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-stone-700 tabular-nums">{presentCount}/{total} present</p>
+                <p className="text-xs font-medium text-stone-700 tabular-nums">{presentCount}/{total} present</p>
                 <p className="text-xs text-stone-400 tabular-nums">{rate}% attendance rate</p>
               </div>
               <button
                 onClick={handleSave}
                 disabled={busy}
-                className={`min-h-11 shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-5 py-2 rounded-lg ${submittingCls}`}
+                className={`min-h-11 shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium px-5 py-2 rounded-lg ${submittingCls}`}
               >
                 {busy ? "Saving…" : saved ? "Saved!" : "Save"}
               </button>

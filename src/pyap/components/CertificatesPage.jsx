@@ -41,7 +41,7 @@ export function CertPreviewModal({ cert, onClose }) {
           </button>
         </div>
         <div className="border-4 sm:border-8 border-emerald-700 p-4 sm:p-10 text-center m-1 sm:m-2">
-          <h1 className="text-lg sm:text-xl font-bold text-emerald-900 tracking-wide break-words">CERTIFICATE OF {cert.type.toUpperCase()}</h1>
+          <h1 className="text-lg sm:text-xl font-semibold text-emerald-900 break-words">Certificate of {cert.type}</h1>
           <p className="text-xs text-stone-500 mt-1">Pag-asa Youth Association of the Philippines — Barangay Samac</p>
           <p className="text-sm mt-6">This certificate is proudly presented to</p>
           <div className="text-xl sm:text-2xl font-serif font-medium text-amber-600 border-b-2 border-stone-200 inline-block max-w-full px-3 sm:px-4 py-2 my-4 break-words">{cert.member?.name}</div>

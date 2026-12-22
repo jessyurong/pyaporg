@@ -26,7 +26,7 @@ export function Achievements({ members, achievements, onAdd, onDelete }) {
                 <BadgeIcon badge={a.badge} size={20} />
               </div>
               <div className="flex-1">
-                <div className="font-semibold text-sm text-emerald-900">{a.title}</div>
+                <div className="font-medium text-sm text-emerald-900">{a.title}</div>
                 <div className="text-xs text-stone-500 mb-1">{a.memberName} • {a.date}</div>
                 <p className="text-xs text-stone-600">{a.description}</p>
               </div>
@@ -60,7 +60,7 @@ export function AchievementFormModal({ members, onClose, onSave }) {
         <input className={inputCls} placeholder="Achievement Title (e.g. Perfect Attendance)" value={f.title} onChange={e => setF({ ...f, title: e.target.value })} />
         <textarea className={inputCls} rows={3} placeholder="Description" value={f.description} onChange={e => setF({ ...f, description: e.target.value })} />
         <div>
-          <label className="text-xs font-semibold text-stone-600 block mb-1.5">Badge</label>
+          <label className="text-xs font-medium text-stone-600 block mb-1.5">Badge</label>
           <div className="flex gap-2 flex-wrap">
             {BADGE_OPTIONS.map(b => (
               <button

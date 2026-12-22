@@ -39,7 +39,7 @@ const PODIUM = {
 };
 
 function YouChip() {
-  return <span className="text-xs font-bold bg-emerald-600 text-white rounded-full px-1.5 py-0.5 align-middle">You</span>;
+  return <span className="text-xs font-semibold bg-emerald-600 text-white rounded-full px-1.5 py-0.5 align-middle">You</span>;
 }
 
 function Podium({ row, place, isMe }) {
@@ -50,7 +50,7 @@ function Podium({ row, place, isMe }) {
       <div className={`rounded-full ring-2 ring-offset-2 ring-offset-white ${cfg.ring} mb-1.5`}>
         <MemberAvatar member={row.member} size={cfg.avatar} />
       </div>
-      <p className="w-full break-words px-0.5 text-center text-xs font-bold leading-snug text-stone-800" title={row.member.name}>
+      <p className="w-full break-words px-0.5 text-center text-xs font-semibold leading-snug text-stone-800" title={row.member.name}>
         {row.member.name} {isMe && <YouChip />}
       </p>
       {row.member.position && (
@@ -58,9 +58,9 @@ function Podium({ row, place, isMe }) {
           {row.member.position}
         </p>
       )}
-      <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${rateTone(row.rate)}`}>{row.rate}%</span>
+      <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${rateTone(row.rate)}`}>{row.rate}%</span>
       <div className={`mt-2 w-full ${cfg.height} rounded-t-lg ${cfg.block} flex items-center justify-center`}>
-        <span className={`${cfg.num} font-extrabold text-white/95`}>{place}</span>
+        <span className={`${cfg.num} font-semibold text-white/95`}>{place}</span>
       </div>
     </div>
   );
@@ -117,7 +117,7 @@ export function Leaderboard({ members = [], events = [], attendance = {}, curren
         <PageHeader title="Leaderboard" subtitle="Attendance ranking will appear after events are recorded." />
         <div className="bg-white rounded-xl border border-stone-200 p-10 text-center max-w-xl">
           <Trophy size={32} className="mx-auto text-stone-300 mb-3" />
-          <p className="text-sm font-semibold text-stone-700">No attendance data yet</p>
+          <p className="text-sm font-medium text-stone-700">No attendance data yet</p>
           <p className="text-xs text-stone-500 mt-1.5">
             Wala pang na-record na attendance sa kahit anong event. Pumunta sa Attendance screen at mag-mark muna ng attendance para lumabas ang ranking.
           </p>
@@ -161,7 +161,7 @@ export function Leaderboard({ members = [], events = [], attendance = {}, curren
             const isMe = !!me && me.member.id === r.member.id;
             return (
               <div key={r.member.id} className={`flex items-center gap-3 p-3 ${isMe ? "bg-emerald-50/70" : ""}`}>
-                <span className="w-8 shrink-0 text-center text-xs font-bold text-stone-400 tabular-nums">
+                <span className="w-8 shrink-0 text-center text-xs font-semibold text-stone-400 tabular-nums">
                   {String(rank).padStart(2, "0")}
                 </span>
                 <MemberAvatar member={r.member} size={34} />
@@ -172,7 +172,7 @@ export function Leaderboard({ members = [], events = [], attendance = {}, curren
                   {r.member.position && <p className="text-xs text-stone-400 break-words">{r.member.position}</p>}
                 </div>
                 <div className="text-right shrink-0 tabular-nums">
-                  <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${rateTone(r.rate)}`}>{r.rate}%</span>
+                  <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium tabular-nums ${rateTone(r.rate)}`}>{r.rate}%</span>
                   <p className="text-xs text-stone-400 mt-0.5">
                     {r.present}/{r.total} present
                   </p>
@@ -199,8 +199,8 @@ export function Leaderboard({ members = [], events = [], attendance = {}, curren
         <div className="sticky bottom-4 z-10 mt-5 flex justify-center">
           <div className="bg-emerald-900 text-white rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-2 shadow-lg">
             <MemberAvatar member={me.member} size={24} />
-            <span className="text-xs font-bold">You</span>
-            <span className="text-xs font-semibold text-emerald-200 tabular-nums">
+            <span className="text-xs font-semibold">You</span>
+            <span className="text-xs font-medium text-emerald-200 tabular-nums">
               #{myRank + 1} · {me.rate}%
             </span>
           </div>

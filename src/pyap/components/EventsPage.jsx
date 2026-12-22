@@ -27,7 +27,7 @@ export function EventsList({ events, onAdd, onDelete }) {
               <CalendarDays size={19} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-semibold text-emerald-950 break-words">{e.title || "Untitled event"}</p>
+              <p className="font-medium text-emerald-950 break-words">{e.title || "Untitled event"}</p>
               <p className="text-xs text-stone-500 mt-0.5">{e.date || "No date"}</p>
               {e.location && (
                 <p className="mt-1 flex items-start gap-1.5 text-xs text-stone-500 break-words">

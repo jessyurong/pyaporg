@@ -42,7 +42,7 @@ export function BackupExport({ members, events, attendance, attendanceNotes, fin
         {sets.map((s) => (
           <div key={s.key} className="bg-white rounded-xl border border-stone-200 p-4 flex items-center justify-between gap-3">
             <div>
-              <div className="font-semibold text-sm text-emerald-900">{s.label}</div>
+              <div className="font-medium text-sm text-emerald-900">{s.label}</div>
               <div className="text-xs text-stone-400">{s.count} {s.count === 1 ? "record" : "records"}</div>
             </div>
             <button
@@ -58,7 +58,7 @@ export function BackupExport({ members, events, attendance, attendanceNotes, fin
       </div>
       <div className="bg-white rounded-xl border border-stone-200 p-4 flex items-center justify-between gap-3">
         <div>
-          <div className="font-semibold text-sm text-emerald-900">Full Backup (JSON)</div>
+          <div className="font-medium text-sm text-emerald-900">Full Backup (JSON)</div>
           <div className="text-xs text-stone-400">Everything in one file — keep it somewhere safe.</div>
         </div>
         <button onClick={downloadAll} aria-label="Download full backup" className="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0">
@@ -78,7 +78,7 @@ export function DonateBox() {
       />
 
       <div className="surface rounded-2xl p-5 max-w-md mb-4">
-        <h3 className="font-semibold text-emerald-950 text-base mb-1 flex items-center gap-1.5"><Banknote size={14} /> InstaPay</h3>
+        <h3 className="font-medium text-emerald-950 text-base mb-1 flex items-center gap-1.5"><Banknote size={14} /> InstaPay</h3>
         <p className="text-xs text-stone-500 mb-4">I-scan ang QR code gamit ang GCash, Maya, o kahit anong InstaPay app.</p>
         <img
           src="/donate/instapay-qr.jpg"
@@ -103,11 +103,11 @@ export function AboutModal({ onClose }) {
     <ModalShell title={<span className="flex items-center gap-2"><Sprout size={16} /> Mission & Vision</span>} onClose={onClose}>
       <div className="space-y-3 text-sm text-stone-600">
         <div>
-          <span className="font-semibold text-emerald-800">Mission: </span>
+          <span className="font-medium text-emerald-800">Mission: </span>
           PYAP Barangay Samac aims to unite, empower, and provide opportunities for the youth to become active agents of change through meaningful activities, education, and community service — while nurturing their faith, skills, and compassion for others.
         </div>
         <div>
-          <span className="font-semibold text-emerald-800">Vision: </span>
+          <span className="font-medium text-emerald-800">Vision: </span>
           A barangay where every young person has hope, a voice, and the opportunity to grow — becoming responsible leaders, compassionate citizens, and active partners in building a better Samac and nation.
         </div>
       </div>

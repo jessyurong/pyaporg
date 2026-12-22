@@ -163,7 +163,7 @@ export default function App() {
           toast.info("To install: tap the Share button in Safari (square with an arrow), then choose 'Add to Home Screen'.");
         }
       }}
-      className="fixed bottom-4 right-4 z-40 bg-emerald-900 hover:bg-emerald-950 text-white text-sm font-semibold pl-3.5 pr-4 py-3 rounded-full shadow-[0_12px_28px_rgba(6,78,59,0.35)] flex items-center gap-2"
+      className="fixed bottom-4 right-4 z-40 bg-emerald-900 hover:bg-emerald-950 text-white text-sm font-medium pl-3.5 pr-4 py-3 rounded-full shadow-[0_12px_28px_rgba(6,78,59,0.35)] flex items-center gap-2"
     >
       <Smartphone size={15} /> Install App
     </button>
@@ -543,7 +543,7 @@ export default function App() {
               <LoginDetailsCard email={requestDone.email} password={requestDone.password} />
             </div>
           )}
-          <button onClick={handleLogout} className="bg-emerald-900 text-white rounded-full px-6 py-3 text-sm font-semibold shadow-[0_8px_18px_rgba(6,95,70,0.22)]">Logout</button>
+          <button onClick={handleLogout} className="bg-emerald-900 text-white rounded-full px-6 py-3 text-sm font-medium shadow-[0_8px_18px_rgba(6,95,70,0.22)]">Logout</button>
         </div>
       </div>
     );

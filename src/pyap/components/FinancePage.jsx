@@ -33,7 +33,7 @@ export function Finance({ finance, onAdd, onDelete }) {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-base font-bold text-stone-800 tabular-nums">₱{f.amount}</p>
+                <p className="text-base font-semibold text-stone-800 tabular-nums">₱{f.amount}</p>
                 <Badge tone={f.type === "income" ? "active" : "inactive"}>{f.type}</Badge>
               </div>
               <p className="text-sm text-stone-600 break-words mt-0.5">{f.category || "Uncategorized"}</p>

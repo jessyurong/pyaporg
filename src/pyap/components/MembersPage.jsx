@@ -53,7 +53,7 @@ export function MembersList({ members, onSelect, onAdd }) {
             <MemberAvatar member={m} size={42} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <p className="font-semibold text-emerald-950 break-words">{m.name || "Unknown"}</p>
+                <p className="font-medium text-emerald-950 break-words">{m.name || "Unknown"}</p>
                 <Badge tone={m.status}>{m.status}</Badge>
               </div>
               {m.position && <p className="text-xs text-stone-500 mt-0.5">{m.position}</p>}
@@ -124,7 +124,7 @@ export function MemberProfile({ member, events, attendance, onBack, onDelete, ca
           <ArrowLeft size={15} /> {backLabel}
         </button>
         {onDelete && (
-          <button onClick={() => onDelete(member.id)} className="text-rose-600 border border-rose-200 hover:bg-rose-50 text-xs font-semibold rounded-lg px-3 py-1.5 flex items-center gap-1.5">
+          <button onClick={() => onDelete(member.id)} className="text-rose-600 border border-rose-200 hover:bg-rose-50 text-xs font-medium rounded-lg px-3 py-1.5 flex items-center gap-1.5">
             <Trash2 size={13} /> Delete
           </button>
         )}
@@ -161,10 +161,10 @@ export function MemberProfile({ member, events, attendance, onBack, onDelete, ca
           )}
         </div>
         <div className="min-w-0">
-          <h2 className="text-lg font-bold text-emerald-900">{member.name}</h2>
+          <h2 className="text-lg font-semibold text-emerald-900">{member.name}</h2>
           <div className="flex flex-wrap items-center gap-2 mt-1.5">
             {member.position && (
-              <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 rounded-full px-2.5 py-1">{member.position}</span>
+              <span className="text-xs font-medium text-emerald-800 bg-emerald-50 rounded-full px-2.5 py-1">{member.position}</span>
             )}
             <Badge tone={member.status}>{member.status}</Badge>
           </div>
@@ -183,7 +183,7 @@ export function MemberProfile({ member, events, attendance, onBack, onDelete, ca
 
       {/* Personal info */}
       <div className="bg-white rounded-xl border border-stone-200 p-5 mb-5">
-        <h3 className="font-semibold text-emerald-900 text-base mb-3">Personal Info</h3>
+        <h3 className="font-medium text-emerald-900 text-base mb-3">Personal Info</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {infoRows.map((r) => {
             const Icon = r.icon;
@@ -193,7 +193,7 @@ export function MemberProfile({ member, events, attendance, onBack, onDelete, ca
                   <Icon size={14} className="text-emerald-700" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">{r.label}</p>
+                  <p className="text-xs font-medium text-stone-400">{r.label}</p>
                   <p className="text-sm text-stone-800 break-words">{r.value}</p>
                 </div>
               </div>
@@ -205,26 +205,26 @@ export function MemberProfile({ member, events, attendance, onBack, onDelete, ca
       {/* Attendance */}
       <div className="bg-white rounded-xl border border-stone-200 p-5">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold text-emerald-900 text-base">Attendance</h3>
+          <h3 className="font-medium text-emerald-900 text-base">Attendance</h3>
           <span className="text-xs text-stone-400">
             {history.length} event{history.length === 1 ? "" : "s"} recorded
           </span>
         </div>
         <div className="grid grid-cols-4 gap-2 mb-4">
           <div className="rounded-lg bg-emerald-50 py-2 text-center">
-            <p className="text-lg font-bold text-emerald-700 leading-none tabular-nums">{present}</p>
+            <p className="text-lg font-semibold text-emerald-700 leading-none tabular-nums">{present}</p>
             <p className="text-xs text-emerald-800/70 mt-1 font-medium">Present</p>
           </div>
           <div className="rounded-lg bg-rose-50 py-2 text-center">
-            <p className="text-lg font-bold text-rose-600 leading-none tabular-nums">{absent}</p>
+            <p className="text-lg font-semibold text-rose-600 leading-none tabular-nums">{absent}</p>
             <p className="text-xs text-rose-800/70 mt-1 font-medium">Absent</p>
           </div>
           <div className="rounded-lg bg-amber-50 py-2 text-center">
-            <p className="text-lg font-bold text-amber-600 leading-none tabular-nums">{excused}</p>
+            <p className="text-lg font-semibold text-amber-600 leading-none tabular-nums">{excused}</p>
             <p className="text-xs text-amber-800/70 mt-1 font-medium">Excused</p>
           </div>
           <div className="rounded-lg bg-stone-100 py-2 text-center">
-            <p className={`text-lg font-bold leading-none tabular-nums ${rateCls}`}>{rate}%</p>
+            <p className={`text-lg font-semibold leading-none tabular-nums ${rateCls}`}>{rate}%</p>
             <p className="text-xs text-stone-500 mt-1 font-medium">Rate</p>
           </div>
         </div>

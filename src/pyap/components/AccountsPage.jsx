@@ -68,11 +68,11 @@ export function PendingUsers({ pendingUsers, loading, roleSelection, onRoleChang
           return (
             <MobileCard key={u.id}>
               <div className="flex items-start gap-3">
-                <div className="h-10 w-10 shrink-0 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                <div className="h-10 w-10 shrink-0 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-semibold">
                   {initialsOf(u.full_name, u.email)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-emerald-950 break-words">{u.full_name || "Unknown"}</p>
+                  <p className="font-medium text-emerald-950 break-words">{u.full_name || "Unknown"}</p>
                   <p className="text-xs text-stone-500 break-all">{u.email || "—"}</p>
                   <p className="mt-1 text-xs text-stone-400">Requested {requestedDate(u.created_at)}</p>
                 </div>
@@ -86,7 +86,7 @@ export function PendingUsers({ pendingUsers, loading, roleSelection, onRoleChang
               </MobileFields>
 
               <div className="mt-4 border-t border-stone-100 pt-4">
-                <label htmlFor={`pending-role-${u.user_id}`} className="text-xs font-semibold text-stone-600">
+                <label htmlFor={`pending-role-${u.user_id}`} className="text-xs font-medium text-stone-600">
                   Assign role
                 </label>
                 <select
@@ -108,7 +108,7 @@ export function PendingUsers({ pendingUsers, loading, roleSelection, onRoleChang
                   disabled={busy}
                   onClick={() => runAction(u, "reject")}
                   aria-label={`Reject ${u.full_name || "user"}`}
-                  className={`min-h-11 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-semibold disabled:opacity-50 ${submittingCls}`}
+                  className={`min-h-11 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-medium disabled:opacity-50 ${submittingCls}`}
                 >
                   {busyAction[u.user_id] === "reject" ? "Rejecting…" : "Reject"}
                 </button>
@@ -117,7 +117,7 @@ export function PendingUsers({ pendingUsers, loading, roleSelection, onRoleChang
                   disabled={busy}
                   onClick={() => runAction(u, "approve")}
                   aria-label={`Approve ${u.full_name || "user"}`}
-                  className={`min-h-11 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold disabled:opacity-50 ${submittingCls}`}
+                  className={`min-h-11 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium disabled:opacity-50 ${submittingCls}`}
                 >
                   {busyAction[u.user_id] === "approve" ? "Approving…" : "Approve"}
                 </button>
@@ -220,7 +220,7 @@ export function AccountRequests({ requests }) {
           <MobileCard key={req.id}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-semibold text-emerald-950 break-words">{req.name || "Unknown"}</p>
+                <p className="font-medium text-emerald-950 break-words">{req.name || "Unknown"}</p>
                 <p className="mt-0.5 text-xs text-stone-400">Requested {requestedDate(req.created_at)}</p>
               </div>
               <Badge tone="neutral">{req.status || "new"}</Badge>
@@ -300,7 +300,7 @@ export function FeatureAccess({ extras, onSave }) {
           <button
             key={r}
             onClick={() => setSelectedRole(r)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${selectedRole === r ? "bg-emerald-700 border-emerald-700 text-white" : "bg-white border-stone-200 text-stone-600 hover:border-emerald-600"}`}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${selectedRole === r ? "bg-emerald-700 border-emerald-700 text-white" : "bg-white border-stone-200 text-stone-600 hover:border-emerald-600"}`}
           >
             {ROLE_LABELS[r]}
           </button>
@@ -321,7 +321,7 @@ export function FeatureAccess({ extras, onSave }) {
             >
               <span className="text-sm text-stone-700 flex items-center gap-2">
                 {f.label}
-                {locked && <span className="inline-flex items-center gap-1 text-xs font-semibold text-stone-400 bg-stone-100 rounded-full px-2 py-0.5"><Lock size={10} /> Default</span>}
+                {locked && <span className="inline-flex items-center gap-1 text-xs font-medium text-stone-400 bg-stone-100 rounded-full px-2 py-0.5"><Lock size={10} /> Default</span>}
                 {busy === f.key && <span className="text-xs text-stone-400">saving…</span>}
               </span>
               <span className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${on ? "bg-emerald-700 border-emerald-700 text-white" : "border-stone-300 bg-white"}`}>
@@ -333,7 +333,7 @@ export function FeatureAccess({ extras, onSave }) {
       </div>
 
       <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs text-stone-500 leading-relaxed">
-        <div className="flex items-center gap-1.5 font-semibold text-stone-600 mb-1.5"><ShieldCheck size={13} /> Palaging kasama (hindi mailalabas)</div>
+        <div className="flex items-center gap-1.5 font-medium text-stone-600 mb-1.5"><ShieldCheck size={13} /> Palaging kasama (hindi mailalabas)</div>
         <p>
           Dashboard para sa lahat.
           {isLeaderRole ? " Pending Users at Account Requests para sa mga leader." : ""}
@@ -444,17 +444,17 @@ export function ResetPasswordModal({ account, onClose, onSubmit }) {
         {done ? (
           <div className="px-5 sm:px-6 py-5 overflow-y-auto">
             <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 text-left">
-              <div className="text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2.5">Bagong Login Details</div>
+              <div className="text-xs font-medium text-emerald-800 mb-2.5">Bagong Login Details</div>
               <div className="space-y-2.5 text-sm">
                 <div>
                   <div className="text-xs text-stone-500">Email</div>
-                  <div className="font-semibold text-emerald-950 break-all">{account.email || "—"}</div>
+                  <div className="font-medium text-emerald-950 break-all">{account.email || "—"}</div>
                 </div>
                 <div>
                   <div className="text-xs text-stone-500">New password</div>
                   <div className="flex items-center gap-2">
-                    <code className="font-mono font-semibold text-emerald-950 break-all flex-1">{password}</code>
-                    <button type="button" onClick={copyPassword} className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-white border border-emerald-200 rounded-lg px-2 py-1.5 hover:bg-emerald-50">
+                    <code className="font-mono font-medium text-emerald-950 break-all flex-1">{password}</code>
+                    <button type="button" onClick={copyPassword} className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-white border border-emerald-200 rounded-lg px-2 py-1.5 hover:bg-emerald-50">
                       <Copy size={12} /> {copied ? "Copied" : "Copy"}
                     </button>
                   </div>
@@ -477,7 +477,7 @@ export function ResetPasswordModal({ account, onClose, onSubmit }) {
               {error && <div className="bg-rose-50 text-rose-700 text-xs rounded-xl p-2.5 text-left">{error}</div>}
 
               <label className="block">
-                <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">Bagong password</span>
+                <span className="text-xs font-medium text-stone-500">Bagong password</span>
                 <div className="relative mt-1">
                   <input
                     type={show ? "text" : "password"}
@@ -538,14 +538,14 @@ export function UserManagement({ accounts, loading, selfId, onSetRole, onSetStat
     if (locked) return <span className="text-xs text-stone-400">{isSelf ? "Ikaw ito" : "Huling superadmin"}</span>;
     if (a.status === "active") {
       return (
-        <button type="button" onClick={() => onSetStatus(a.userId, "inactive")} className="min-h-11 w-full rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-sm font-semibold hover:bg-rose-100">
+        <button type="button" onClick={() => onSetStatus(a.userId, "inactive")} className="min-h-11 w-full rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-sm font-medium hover:bg-rose-100">
           Deactivate
         </button>
       );
     }
     if (a.status === "pending") return <span className="text-xs text-stone-400">I-approve sa Pending Users</span>;
     return (
-      <button type="button" onClick={() => onSetStatus(a.userId, "active")} className="min-h-11 w-full rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-semibold hover:bg-emerald-100">
+      <button type="button" onClick={() => onSetStatus(a.userId, "active")} className="min-h-11 w-full rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-medium hover:bg-emerald-100">
         Activate
       </button>
     );
@@ -573,8 +573,8 @@ export function UserManagement({ accounts, loading, selfId, onSetRole, onSetStat
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <p className="font-semibold text-emerald-950 break-words">{a.name || "Unknown"}</p>
-                        {isSelf && <span className="text-xs text-emerald-700 font-semibold">(You)</span>}
+                        <p className="font-medium text-emerald-950 break-words">{a.name || "Unknown"}</p>
+                        {isSelf && <span className="text-xs text-emerald-700 font-medium">(You)</span>}
                       </div>
                       <p className="text-xs text-stone-500 break-all">{a.email || "—"}</p>
                     </div>
@@ -583,7 +583,7 @@ export function UserManagement({ accounts, loading, selfId, onSetRole, onSetStat
 
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label htmlFor={`user-bday-${a.userId}`} className="text-xs font-semibold uppercase tracking-wider text-stone-400">Birthday</label>
+                      <label htmlFor={`user-bday-${a.userId}`} className="text-xs font-medium text-stone-400">Birthday</label>
                       <input
                         id={`user-bday-${a.userId}`}
                         type="date"
@@ -594,7 +594,7 @@ export function UserManagement({ accounts, loading, selfId, onSetRole, onSetStat
                       />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">Role</span>
+                      <span className="text-xs font-medium text-stone-400">Role</span>
                       {locked ? (
                         <div className="mt-1 min-h-11 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-500">
                           {ROLE_LABELS[a.role] || a.role}
@@ -618,7 +618,7 @@ export function UserManagement({ accounts, loading, selfId, onSetRole, onSetStat
                       <button
                         type="button"
                         onClick={() => onResetPassword(a)}
-                        className="min-h-11 w-full rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-semibold hover:bg-emerald-100 inline-flex items-center justify-center gap-1.5"
+                        className="min-h-11 w-full rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-medium hover:bg-emerald-100 inline-flex items-center justify-center gap-1.5"
                       >
                         <KeyRound size={14} /> Reset password
                       </button>
@@ -648,7 +648,7 @@ export function UserManagement({ accounts, loading, selfId, onSetRole, onSetStat
                   const { isSelf, locked } = accountState(a);
                   return (
                     <tr key={a.userId} className="border-t border-stone-100">
-                      <td className="p-3">{a.name}{isSelf && <span className="text-xs text-emerald-700 font-semibold ml-1.5">(You)</span>}</td>
+                      <td className="p-3">{a.name}{isSelf && <span className="text-xs text-emerald-700 font-medium ml-1.5">(You)</span>}</td>
                       <td className="p-3 text-stone-500 break-all">{a.email || "—"}</td>
                       <td className="p-3">
                         <input

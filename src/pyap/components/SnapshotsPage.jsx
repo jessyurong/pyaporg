@@ -11,7 +11,7 @@ export function Snapshots({ items, loading, canManage, onAdd, onDelete }) {
     <div>
       <PageHeader
         title="Snapshots"
-        subtitle={<span className={atLimit ? "text-rose-600 font-semibold" : undefined}>{items.length} / {SNAPSHOT_LIMIT} photos</span>}
+        subtitle={<span className={atLimit ? "text-rose-600 font-medium" : undefined}>{items.length} / {SNAPSHOT_LIMIT} photos</span>}
         action={canManage ? (
           <button
             onClick={onAdd}
@@ -49,7 +49,7 @@ export function Snapshots({ items, loading, canManage, onAdd, onDelete }) {
                 <img src={s.url} alt={s.title || s.album || "Snapshot"} className="w-full h-40 object-cover bg-stone-100 transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />
               </button>
               {s.album && (
-                <span className="absolute top-2 left-2 bg-black/50 text-white text-xs font-semibold px-2 py-0.5 rounded-full">{s.album}</span>
+                <span className="absolute top-2 left-2 bg-black/50 text-white text-xs font-medium px-2 py-0.5 rounded-full">{s.album}</span>
               )}
               {canManage && (
                 <button
@@ -61,7 +61,7 @@ export function Snapshots({ items, loading, canManage, onAdd, onDelete }) {
                 </button>
               )}
               <div className="p-3">
-                <div className="text-sm font-semibold text-emerald-900 break-words" title={s.title || s.album || "Snapshot"}>{s.title || s.album || "Snapshot"}</div>
+                <div className="text-sm font-medium text-emerald-900 break-words" title={s.title || s.album || "Snapshot"}>{s.title || s.album || "Snapshot"}</div>
                 <div className="text-xs text-stone-400 mt-0.5">{s.createdAt}</div>
               </div>
             </div>
@@ -91,7 +91,7 @@ export function SnapshotUploadModal({ onClose, onSave, remaining }) {
     <ModalShell title="Add Photos" onClose={onClose}>
       <div className="space-y-3">
         <div>
-          <label className="text-xs font-semibold text-stone-600 block mb-1.5">Photos (you can select many at once)</label>
+          <label className="text-xs font-medium text-stone-600 block mb-1.5">Photos (you can select many at once)</label>
           <input
             type="file"
             accept="image/*"
@@ -114,7 +114,7 @@ export function SnapshotUploadModal({ onClose, onSave, remaining }) {
         <button
           disabled={busy || files.length === 0}
           onClick={() => run(null, () => onSave(files, { title: title.trim(), album: album.trim() }))}
-          className={`w-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold py-2.5 rounded-lg transition ${submittingCls}`}
+          className={`w-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium py-2.5 rounded-lg transition ${submittingCls}`}
         >
           {busy ? "Uploading…" : `Upload ${files.length || ""} Photo${files.length === 1 ? "" : "s"}`}
         </button>

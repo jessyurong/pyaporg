@@ -71,8 +71,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
           <div className="flex items-center gap-2.5">
             <img src={logo} alt="PYAP Samac" className="w-9 h-9 rounded-xl" />
             <div className="leading-tight">
-              <div className="text-sm font-semibold text-emerald-950 tracking-tight">PYAP</div>
-              <div className="text-xs uppercase tracking-[0.16em] text-stone-500 -mt-0.5">Barangay Samac</div>
+              <div className="text-sm font-medium text-emerald-950">PYAP</div>
+              <div className="text-xs text-stone-500 -mt-0.5">Barangay Samac</div>
             </div>
           </div>
           <nav className="hidden md:flex items-center gap-7 text-sm text-stone-600">
@@ -94,7 +94,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
             )}
             <button
               onClick={onLoginClick}
-              className="text-xs font-semibold bg-emerald-800 hover:bg-emerald-950 text-white px-4 py-2 rounded-full transition shadow-[0_8px_18px_rgba(6,95,70,0.18)]"
+              className="text-xs font-medium bg-emerald-800 hover:bg-emerald-950 text-white px-4 py-2 rounded-full transition shadow-[0_8px_18px_rgba(6,95,70,0.18)]"
             >
               Login
             </button>
@@ -126,7 +126,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
         />
         <div className="relative z-10 max-w-6xl mx-auto px-5 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
           <img src={logo} alt="PYAP Samac Logo" className="w-24 h-24 md:w-28 md:h-28 mx-auto mb-6 rounded-3xl bg-white/10 p-2 ring-1 ring-white/20 shadow-2xl" />
-          <p className="text-xs md:text-sm uppercase tracking-[0.28em] text-amber-200/90 mb-3">{content.heroTagline}</p>
+          <p className="text-xs md:text-sm text-amber-200/90 mb-3">{content.heroTagline}</p>
           <h1 className="font-serif text-4xl md:text-6xl font-medium leading-[1.08] max-w-3xl mx-auto text-balance">{content.heroTitle}</h1>
           <p className="mt-6 text-base text-emerald-50/90 max-w-xl mx-auto leading-relaxed text-pretty">
             {content.heroSubtitle}
@@ -134,19 +134,19 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
           <div className="mt-9 flex flex-wrap gap-3 justify-center">
             <button
               onClick={() => scrollTo("about")}
-              className="bg-white text-emerald-950 hover:bg-amber-50 font-semibold text-sm px-6 py-3 rounded-full transition shadow-lg"
+              className="bg-white text-emerald-950 hover:bg-amber-50 font-medium text-sm px-6 py-3 rounded-full transition shadow-lg"
             >
               Learn More
             </button>
             <button
               onClick={onRequestClick}
-              className="bg-amber-300 hover:bg-amber-200 text-emerald-950 font-semibold text-sm px-6 py-3 rounded-full transition shadow-lg"
+              className="bg-amber-300 hover:bg-amber-200 text-emerald-950 font-medium text-sm px-6 py-3 rounded-full transition shadow-lg"
             >
               Request Account
             </button>
             <button
               onClick={onGuestClick}
-              className="bg-white/8 hover:bg-white/14 border border-white/25 text-white font-semibold text-sm px-6 py-3 rounded-full transition"
+              className="bg-white/8 hover:bg-white/14 border border-white/25 text-white font-medium text-sm px-6 py-3 rounded-full transition"
             >
               Continue as Guest
             </button>
@@ -165,8 +165,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
       <section id="about" className="max-w-6xl mx-auto px-5 py-16 md:py-20">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <Reveal from="left">
-            <span className="text-xs uppercase tracking-[0.2em] text-emerald-700 font-semibold">About PYAP Samac</span>
-            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight text-balance">{content.aboutTitle}</h2>
+            <span className="text-xs text-emerald-700 font-medium">About PYAP Samac</span>
+            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 text-balance">{content.aboutTitle}</h2>
             <p className="mt-5 text-base text-stone-600 leading-relaxed whitespace-pre-line text-pretty">
               {content.aboutBody}
             </p>
@@ -213,8 +213,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
       {/* VALUES */}
       <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
         <Reveal className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs uppercase tracking-[0.2em] text-emerald-700 font-semibold">Core Values</span>
-          <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight text-balance">What We Stand For</h2>
+          <span className="text-xs text-emerald-700 font-medium">Core Values</span>
+          <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 text-balance">What We Stand For</h2>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-5">
           {content.values.map((v, i) => (
@@ -235,8 +235,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
       <section id="activities" className="bg-stone-100/70 border-y border-stone-200">
         <div className="max-w-6xl mx-auto px-5 py-16 md:py-20">
           <Reveal className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs uppercase tracking-[0.2em] text-emerald-700 font-semibold">Our Programs</span>
-            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight text-balance">What We Do</h2>
+            <span className="text-xs text-emerald-700 font-medium">Our Programs</span>
+            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 text-balance">What We Do</h2>
             <p className="mt-3 text-base text-stone-600 text-pretty">Programs and activities that bring our youth together and uplift the barangay.</p>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -248,7 +248,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
                   <div className="w-11 h-11 rounded-2xl bg-emerald-800 text-white flex items-center justify-center mb-4">
                     <Icon size={19} />
                   </div>
-                  <h3 className="font-semibold text-emerald-950 text-base">{a.title}</h3>
+                  <h3 className="font-medium text-emerald-950 text-base">{a.title}</h3>
                   <p className="mt-2 text-base text-stone-600 leading-relaxed text-pretty">{a.desc}</p>
                 </div>
                 </Reveal>
@@ -268,13 +268,13 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
           <div className="relative mt-7 flex flex-wrap gap-3 justify-center">
             <button
               onClick={onLoginClick}
-              className="bg-white text-emerald-950 hover:bg-amber-50 font-semibold text-sm px-6 py-3 rounded-full transition shadow-lg"
+              className="bg-white text-emerald-950 hover:bg-amber-50 font-medium text-sm px-6 py-3 rounded-full transition shadow-lg"
             >
               Login to Your Account
             </button>
             <button
               onClick={() => scrollTo("contact")}
-              className="border border-white/40 hover:bg-white/10 text-white font-semibold text-sm px-6 py-3 rounded-full transition"
+              className="border border-white/40 hover:bg-white/10 text-white font-medium text-sm px-6 py-3 rounded-full transition"
             >
               Contact Us
             </button>
@@ -291,7 +291,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
             <div className="flex items-center gap-2.5">
               <img src={logo} alt="PYAP" className="w-10 h-10" />
               <div>
-                <div className="font-bold">PYAP Samac</div>
+                <div className="font-semibold">PYAP Samac</div>
                 <div className="text-xs text-emerald-200/70">Pag-asa Youth Association</div>
               </div>
             </div>
@@ -308,7 +308,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
           </Reveal>
           <Reveal from="up" delay={240}>
           <div>
-            <div className="text-xs uppercase tracking-wider text-emerald-300 mb-2">Find Us</div>
+            <div className="text-xs text-emerald-300 mb-2">Find Us</div>
             <div className="flex items-start gap-2 text-sm text-emerald-50">
               <MapPin size={15} className="mt-0.5 text-emerald-300" />
               <span>{content.contactAddress}</span>
@@ -320,7 +320,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
                 rel="noreferrer"
                 className="mt-3 inline-flex items-center gap-2 text-sm text-emerald-100 hover:text-white"
               >
-                <span className="w-4 h-4 rounded-sm bg-emerald-300 text-emerald-900 text-xs font-bold flex items-center justify-center">f</span> {content.contactFB}
+                <span className="w-4 h-4 rounded-sm bg-emerald-300 text-emerald-900 text-xs font-semibold flex items-center justify-center">f</span> {content.contactFB}
               </a>
             )}
           </div>
@@ -437,7 +437,7 @@ function StatBox({ big, small }) {
 function ContactItem({ icon: Icon, label, value, href }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wider text-emerald-300 mb-2">{label}</div>
+      <div className="text-xs text-emerald-300 mb-2">{label}</div>
       <a href={href} className="flex items-start gap-2 text-sm text-emerald-50 hover:text-white break-all">
         <Icon size={15} className="mt-0.5 text-emerald-300 flex-shrink-0" />
         <span>{value}</span>
@@ -458,7 +458,7 @@ function EditWelcomeModal({ content, onClose, onSave }) {
 
   const Field = ({ label, children }) => (
     <label className="block">
-      <span className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">{label}</span>
+      <span className="block text-xs font-medium text-stone-500 mb-1">{label}</span>
       {children}
     </label>
   );
@@ -469,32 +469,32 @@ function EditWelcomeModal({ content, onClose, onSave }) {
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl w-full max-w-2xl my-auto max-h-[90dvh] overflow-y-auto">
         <div className="sticky top-0 bg-white border-b border-stone-200 px-6 py-4 flex items-center justify-between">
-          <h3 className="font-bold text-emerald-900">Edit Welcome Page</h3>
+          <h3 className="font-semibold text-emerald-900">Edit Welcome Page</h3>
           <button onClick={onClose} className="text-stone-400 hover:text-stone-700"><X size={18} /></button>
         </div>
 
         <div className="p-6 space-y-5">
           <section className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700">Hero</h4>
+            <h4 className="text-xs font-semibold text-emerald-700">Hero</h4>
             <Field label="Title"><input className={inputCls} value={form.heroTitle} onChange={(e) => setField("heroTitle", e.target.value)} /></Field>
             <Field label="Tagline"><input className={inputCls} value={form.heroTagline} onChange={(e) => setField("heroTagline", e.target.value)} /></Field>
             <Field label="Subtitle"><textarea rows={3} className={inputCls} value={form.heroSubtitle} onChange={(e) => setField("heroSubtitle", e.target.value)} /></Field>
           </section>
 
           <section className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700">About</h4>
+            <h4 className="text-xs font-semibold text-emerald-700">About</h4>
             <Field label="Section Title"><input className={inputCls} value={form.aboutTitle} onChange={(e) => setField("aboutTitle", e.target.value)} /></Field>
             <Field label="Body"><textarea rows={5} className={inputCls} value={form.aboutBody} onChange={(e) => setField("aboutBody", e.target.value)} /></Field>
           </section>
 
           <section className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700">Mission & Vision</h4>
+            <h4 className="text-xs font-semibold text-emerald-700">Mission & Vision</h4>
             <Field label="Mission"><textarea rows={3} className={inputCls} value={form.mission} onChange={(e) => setField("mission", e.target.value)} /></Field>
             <Field label="Vision"><textarea rows={3} className={inputCls} value={form.vision} onChange={(e) => setField("vision", e.target.value)} /></Field>
           </section>
 
           <section className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700">Core Values</h4>
+            <h4 className="text-xs font-semibold text-emerald-700">Core Values</h4>
             {form.values.map((v, i) => (
               <div key={i} className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <input className={inputCls} placeholder="Title" value={v.title} onChange={(e) => setValue(i, "title", e.target.value)} />
@@ -504,7 +504,7 @@ function EditWelcomeModal({ content, onClose, onSave }) {
           </section>
 
           <section className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700">Activities / Programs</h4>
+            <h4 className="text-xs font-semibold text-emerald-700">Activities / Programs</h4>
             {form.activities.map((a, i) => (
               <div key={i} className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                 <select className={inputCls} value={a.icon} onChange={(e) => setActivity(i, "icon", e.target.value)}>
@@ -520,13 +520,13 @@ function EditWelcomeModal({ content, onClose, onSave }) {
           </section>
 
           <section className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700">Call to Action</h4>
+            <h4 className="text-xs font-semibold text-emerald-700">Call to Action</h4>
             <Field label="Title"><input className={inputCls} value={form.ctaTitle} onChange={(e) => setField("ctaTitle", e.target.value)} /></Field>
             <Field label="Body"><textarea rows={3} className={inputCls} value={form.ctaBody} onChange={(e) => setField("ctaBody", e.target.value)} /></Field>
           </section>
 
           <section className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-700">Contact</h4>
+            <h4 className="text-xs font-semibold text-emerald-700">Contact</h4>
             <Field label="Email"><input className={inputCls} value={form.contactEmail} onChange={(e) => setField("contactEmail", e.target.value)} /></Field>
             <Field label="Phone"><input className={inputCls} value={form.contactPhone} onChange={(e) => setField("contactPhone", e.target.value)} /></Field>
             <Field label="Facebook"><input className={inputCls} value={form.contactFB} onChange={(e) => setField("contactFB", e.target.value)} /></Field>
@@ -539,7 +539,7 @@ function EditWelcomeModal({ content, onClose, onSave }) {
           <button
             disabled={busy}
             onClick={() => run(null, () => onSave(form))}
-            className={`text-sm px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold ${submittingCls}`}
+            className={`text-sm px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-medium ${submittingCls}`}
           >
             {busy ? "Saving…" : "Save Changes"}
           </button>

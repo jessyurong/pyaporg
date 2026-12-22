@@ -21,7 +21,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
         <PageHeader title="My Profile" subtitle="Link a member record to manage your photo and details." />
         <div className="bg-white rounded-xl border border-stone-200 p-8 text-center max-w-xl">
           <UserRound size={32} className="mx-auto text-stone-300 mb-3" />
-          <p className="text-sm font-semibold text-stone-700">Wala pang naka-link na member record sa account mo</p>
+          <p className="text-sm font-medium text-stone-700">Wala pang naka-link na member record sa account mo</p>
           <p className="text-xs text-stone-500 mt-1.5">
             Sabihan ang isang leader o superadmin para i-link ang account mo sa Members list — pagkatapos, pwede ka nang mag-upload ng profile photo at mag-edit ng info dito mismo.
           </p>
@@ -92,7 +92,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
           />
         </div>
         <div className="min-w-0">
-          <h2 className="text-lg font-bold">{member.name}</h2>
+          <h2 className="text-lg font-semibold">{member.name}</h2>
           <p className="text-sm text-stone-500 mt-0.5">
             {member.position || "Member"} — <Badge tone={member.status}>{member.status}</Badge>
           </p>
@@ -109,12 +109,12 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
 
       <div className="bg-white rounded-xl border border-stone-200 p-5 text-sm max-w-xl">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-emerald-900">Personal Info</h3>
+          <h3 className="font-medium text-emerald-900">Personal Info</h3>
           {!editing && onSave && (
             <button
               type="button"
               onClick={startEdit}
-              className="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5"
+              className="text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5"
             >
               <Pencil size={12} /> Edit
             </button>
@@ -125,7 +125,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
           <div className="space-y-3 mt-3">
             {fields.map((f) => (
               <div key={f.key}>
-                <label className="block text-xs font-semibold text-stone-500 mb-1">{f.label}</label>
+                <label className="block text-xs font-medium text-stone-500 mb-1">{f.label}</label>
                 <input
                   className={inputCls}
                   type={f.type}
@@ -141,7 +141,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
                 type="button"
                 onClick={save}
                 disabled={saving}
-                className="bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-sm font-semibold rounded-lg px-4 py-2"
+                className="bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-sm font-medium rounded-lg px-4 py-2"
               >
                 {saving ? "Saving…" : "Save Changes"}
               </button>
@@ -149,7 +149,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
                 type="button"
                 onClick={() => setEditing(false)}
                 disabled={saving}
-                className="text-sm font-semibold text-stone-600 border border-stone-200 rounded-lg px-4 py-2 hover:bg-stone-50 disabled:opacity-60"
+                className="text-sm font-medium text-stone-600 border border-stone-200 rounded-lg px-4 py-2 hover:bg-stone-50 disabled:opacity-60"
               >
                 Cancel
               </button>

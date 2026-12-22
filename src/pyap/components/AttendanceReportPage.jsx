@@ -72,7 +72,7 @@ export function AttendanceReport({ members = [], events = [], attendance = {}, a
         <PageHeader title="Attendance Report" subtitle="Wala pang na-mark na attendance sa kahit anong event." />
         <div className="bg-white rounded-xl border border-stone-200 p-10 text-center max-w-xl">
           <ClipboardList size={32} className="mx-auto text-stone-300 mb-3" />
-          <p className="text-sm font-semibold text-stone-700">No attendance records yet</p>
+          <p className="text-sm font-medium text-stone-700">No attendance records yet</p>
           <p className="text-xs text-stone-500 mt-1.5">
             Wala pang na-mark na attendance sa kahit anong event. Pumunta sa Attendance screen para mag-record muna.
           </p>
@@ -94,7 +94,7 @@ export function AttendanceReport({ members = [], events = [], attendance = {}, a
       {/* Filter + actions — naka-hide kapag nagpi-print */}
       <div className="no-print grid gap-3 mb-5 sm:flex sm:flex-wrap sm:items-end">
         <div className="w-full sm:max-w-xs">
-          <label htmlFor="attendance-report-filter" className="text-xs font-semibold text-stone-500">Filter by Event</label>
+          <label htmlFor="attendance-report-filter" className="text-xs font-medium text-stone-500">Filter by Event</label>
           <select id="attendance-report-filter" value={filter} onChange={(e) => setFilter(e.target.value)} className={`${inputCls} mt-1.5`}>
             <option value={ALL}>All Events</option>
             {recordedEvents.map((e) => (
@@ -135,7 +135,7 @@ export function AttendanceReport({ members = [], events = [], attendance = {}, a
           <MobileCard key={`${r.eventId}-${r.memberId}`}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-semibold text-emerald-950 break-words">{r.memberName}</p>
+                <p className="font-medium text-emerald-950 break-words">{r.memberName}</p>
                 <p className="text-xs text-stone-500 mt-0.5 break-words">{r.eventTitle}</p>
                 <p className="text-xs text-stone-400 mt-0.5">{r.date || "No date"}</p>
               </div>

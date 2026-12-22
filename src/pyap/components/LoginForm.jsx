@@ -31,7 +31,7 @@ function PasswordField({ name, placeholder = "••••••••", autoCom
 function Field({ label, hint, children }) {
   return (
     <label className="block text-left">
-      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">{label}</span>
+      <span className="text-xs font-medium text-stone-500">{label}</span>
       <div className="mt-1.5">{children}</div>
       {hint ? <p className="mt-1 text-xs text-stone-400">{hint}</p> : null}
     </label>
@@ -42,17 +42,17 @@ export function LoginDetailsCard({ email, password }) {
   return (
     <div className="text-left">
       <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2.5">
+        <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-800 mb-2.5">
           <KeyRound size={13} /> Your Login Details
         </div>
         <div className="space-y-2.5 text-sm">
           <div>
             <div className="text-xs text-stone-500">Email</div>
-            <div className="font-semibold text-emerald-950 break-all">{email}</div>
+            <div className="font-medium text-emerald-950 break-all">{email}</div>
           </div>
           <div>
             <div className="text-xs text-stone-500">Password</div>
-            <div className="font-mono font-semibold text-emerald-950 break-all">{password}</div>
+            <div className="font-mono font-medium text-emerald-950 break-all">{password}</div>
           </div>
         </div>
       </div>
@@ -79,11 +79,11 @@ export function LoginModal({ logo, error, busy, onSubmit, onClose, onRequestClic
 
         <form onSubmit={onSubmit} className="space-y-3 text-left" autoComplete="off">
           <label className="block">
-            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">Email</span>
+            <span className="text-xs font-medium text-stone-500">Email</span>
             <input name="email" type="email" placeholder="you@email.com" required autoComplete="email" className={`${inputCls} mt-1`} />
           </label>
           <label className="block">
-            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">Password</span>
+            <span className="text-xs font-medium text-stone-500">Password</span>
             <div className="mt-1">
               <PasswordField name="password" autoComplete="current-password" />
             </div>
@@ -142,7 +142,7 @@ export function RequestAccountModal({ error, busy, done, onSubmit, onClose }) {
             <div className="px-5 sm:px-6 py-4 overflow-y-auto space-y-4 text-left">
               {error && <div className="bg-rose-50 text-rose-700 text-xs rounded-xl p-2.5 text-left">{error}</div>}
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800/70">Account</p>
+                <p className="text-xs font-medium text-emerald-800/70">Account</p>
                 <Field label="Full name">
                   <input name="requestName" type="text" placeholder="Juan Dela Cruz" required className={inputCls} />
                 </Field>
@@ -154,7 +154,7 @@ export function RequestAccountModal({ error, busy, done, onSubmit, onClose }) {
                 </Field>
               </div>
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800/70">Profile</p>
+                <p className="text-xs font-medium text-emerald-800/70">Profile</p>
                 <div className="grid grid-cols-2 gap-3">
                   <Field label="Age">
                     <input name="requestAge" type="number" placeholder="18" required min="10" className={inputCls} />

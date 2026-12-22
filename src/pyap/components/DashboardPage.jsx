@@ -104,7 +104,7 @@ export function Dashboard({ members, events, attendance, announcements, finance,
               <Eye size={18} />
             </div>
             <div className="flex-1">
-              <div className="font-semibold text-amber-950 text-sm">You’re browsing as a guest</div>
+              <div className="font-medium text-amber-950 text-sm">You’re browsing as a guest</div>
               <p className="text-xs text-amber-900/80 mt-1">
                 Sign in to see live stats — members, events, attendance, finance, and birthdays.
               </p>
@@ -119,9 +119,9 @@ export function Dashboard({ members, events, attendance, announcements, finance,
         {w.recentAnnouncements && (
           <div className={`surface rounded-2xl p-5 ${isGuest ? "lg:col-span-2 2xl:col-span-3" : ""}`}>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-semibold text-emerald-900 text-base flex items-center gap-1.5"><Megaphone size={14} /> Announcements</h3>
+              <h3 className="font-medium text-emerald-900 text-base flex items-center gap-1.5"><Megaphone size={14} /> Announcements</h3>
               {onViewAnnouncements && (
-                <button onClick={onViewAnnouncements} className="text-xs text-emerald-700 font-semibold hover:underline">View all</button>
+                <button onClick={onViewAnnouncements} className="text-xs text-emerald-700 font-medium hover:underline">View all</button>
               )}
             </div>
             {headlineAnnouncements.length === 0 ? (
@@ -134,11 +134,11 @@ export function Dashboard({ members, events, attendance, announcements, finance,
                     <div key={a.id} className={`border-l-4 ${u.border} ${u.bg} rounded-r-lg p-3`}>
                       <div className="flex items-center justify-between gap-2">
                         <div className="text-xs text-stone-400">{a.date}</div>
-                        <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${u.badge}`}>
+                        <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${u.badge}`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${u.dot}`}></span>{u.label}
                         </span>
                       </div>
-                      <div className="font-semibold text-sm">{a.title}</div>
+                      <div className="font-medium text-sm">{a.title}</div>
                       <p className="text-xs text-stone-600 mt-0.5 line-clamp-3 leading-relaxed text-pretty">{a.content}</p>
                     </div>
                   );
@@ -152,11 +152,11 @@ export function Dashboard({ members, events, attendance, announcements, finance,
         {!isGuest && w.upcomingEvents && (
           <div className="surface rounded-2xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-semibold text-emerald-900 text-base flex items-center gap-1.5">
+              <h3 className="font-medium text-emerald-900 text-base flex items-center gap-1.5">
                 <CalendarDays size={14} /> Upcoming Events
               </h3>
               {onViewEvents && (
-                <button onClick={onViewEvents} className="text-xs text-emerald-700 font-semibold hover:underline">View all</button>
+                <button onClick={onViewEvents} className="text-xs text-emerald-700 font-medium hover:underline">View all</button>
               )}
             </div>
             {upcomingEvents.length === 0 ? (
@@ -171,14 +171,14 @@ export function Dashboard({ members, events, attendance, announcements, finance,
                     return (
                       <div key={e.id} className="flex items-center gap-3 p-3 rounded-xl bg-emerald-700 text-white">
                         <div className="bg-white/15 rounded-lg px-2.5 py-1.5 text-center shrink-0 min-w-[52px]">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-100">
+                          <p className="text-xs font-medium text-emerald-100">
                             {evDate.toLocaleDateString("en-US", { month: "short" })}
                           </p>
-                          <p className="text-lg font-bold leading-none">{evDate.getDate()}</p>
+                          <p className="text-lg font-semibold leading-none">{evDate.getDate()}</p>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-bold uppercase tracking-wider text-emerald-200">{label}</p>
-                          <p className="text-sm font-semibold break-words text-balance">{e.title}</p>
+                          <p className="text-xs font-semibold text-emerald-200">{label}</p>
+                          <p className="text-sm font-medium break-words text-balance">{e.title}</p>
                           {e.location && <p className="text-xs text-emerald-100 break-words text-pretty">{e.location}</p>}
                         </div>
                       </div>
@@ -186,11 +186,11 @@ export function Dashboard({ members, events, attendance, announcements, finance,
                   }
                   return (
                     <div key={e.id} className="flex items-center gap-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-100">
-                      <div className="bg-emerald-700 text-white text-xs font-bold px-2 py-1 rounded-lg text-center min-w-[44px]">
+                      <div className="bg-emerald-700 text-white text-xs font-semibold px-2 py-1 rounded-lg text-center min-w-[44px]">
                         {evDate.toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-stone-800 break-words text-balance">{e.title}</p>
+                        <p className="text-sm font-medium text-stone-800 break-words text-balance">{e.title}</p>
                         {e.location && <p className="text-xs text-stone-500 break-words text-pretty">{e.location}</p>}
                       </div>
                     </div>
@@ -204,7 +204,7 @@ export function Dashboard({ members, events, attendance, announcements, finance,
         {/* 3. Birthdays This Month */}
         {!isGuest && w.birthdayList && (
           <div className="surface rounded-2xl p-5 lg:col-span-2 2xl:col-span-1">
-            <h3 className="font-semibold text-emerald-900 text-base mb-2 flex items-center gap-1.5"><Cake size={14} /> Birthdays This Month</h3>
+            <h3 className="font-medium text-emerald-900 text-base mb-2 flex items-center gap-1.5"><Cake size={14} /> Birthdays This Month</h3>
             {birthdays.length === 0 ? <p className="text-sm text-stone-400">No birthdays this month.</p> :
               <ul className="text-sm space-y-1">{birthdays.map(b => <li key={b.id || b.name}>{b.name} — {new Date(String(b.birthday).slice(0, 10) + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}</li>)}</ul>}
           </div>
@@ -225,7 +225,7 @@ export function Dashboard({ members, events, attendance, announcements, finance,
         {/* 5. Attendance Trend */}
         {!isGuest && w.attendanceTrend && trendData.length > 0 && (
           <div className="surface rounded-2xl p-5 lg:col-span-2">
-            <h3 className="font-semibold text-emerald-900 text-base mb-3 flex items-center gap-1.5">
+            <h3 className="font-medium text-emerald-900 text-base mb-3 flex items-center gap-1.5">
               <TrendingUp size={14} /> Attendance Trend (Last 6 Events)
             </h3>
             <ResponsiveContainer width="100%" height={160}>
@@ -242,7 +242,7 @@ export function Dashboard({ members, events, attendance, announcements, finance,
         {/* 6. Top Attenders */}
         {!isGuest && w.topAttenders && topAttenders.length > 0 && (
           <div className="surface rounded-2xl p-5 lg:col-span-2 2xl:col-span-1">
-            <h3 className="font-semibold text-emerald-900 text-base mb-3 flex items-center gap-1.5">
+            <h3 className="font-medium text-emerald-900 text-base mb-3 flex items-center gap-1.5">
               <Medal size={14} /> Top Attenders
             </h3>
             <div className="space-y-2">
@@ -257,7 +257,7 @@ export function Dashboard({ members, events, attendance, announcements, finance,
                       <div className="w-24 h-2 rounded-full bg-stone-100 overflow-hidden">
                         <div className={`h-2 rounded-full ${rateColor} transition-all`} style={{ width: `${m.rate}%` }} />
                       </div>
-                      <span className="text-xs font-bold text-stone-600 w-10 text-right tabular-nums">{m.rate}%</span>
+                      <span className="text-xs font-semibold text-stone-600 w-10 text-right tabular-nums">{m.rate}%</span>
                     </div>
                   </div>
                 );
@@ -270,8 +270,8 @@ export function Dashboard({ members, events, attendance, announcements, finance,
         {w.snapshots && snapshots.length > 0 && (
           <div className="surface rounded-2xl p-5 lg:col-span-2 2xl:col-span-3">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-semibold text-emerald-900 text-base flex items-center gap-1.5"><Camera size={14} /> Snapshots</h3>
-              <button onClick={onViewSnapshots} className="text-xs text-emerald-700 font-semibold hover:underline">View all</button>
+              <h3 className="font-medium text-emerald-900 text-base flex items-center gap-1.5"><Camera size={14} /> Snapshots</h3>
+              <button onClick={onViewSnapshots} className="text-xs text-emerald-700 font-medium hover:underline">View all</button>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2">
               {snapshots.slice(0, 6).map(s => (

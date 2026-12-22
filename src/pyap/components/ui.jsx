@@ -32,7 +32,7 @@ export function StatCard({ num, label, icon: Icon, color = "emerald" }) {
         </div>
       )}
       <div className="min-w-0">
-        <div className="text-xl sm:text-2xl font-semibold tracking-tight text-emerald-950 leading-tight break-words tabular-nums">{num}</div>
+        <div className="text-xl sm:text-2xl font-medium text-emerald-950 leading-tight break-words tabular-nums">{num}</div>
         <div className="text-xs text-stone-500 mt-1.5 font-medium">{label}</div>
       </div>
     </div>
@@ -44,7 +44,7 @@ export function ModalShell({ title, onClose, children }) {
     <div className="fixed inset-0 bg-emerald-950/40 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-y-auto animate-in fade-in duration-200">
       <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl my-auto max-h-[90dvh] overflow-y-auto animate-in zoom-in-95 duration-200 border border-stone-100">
         <div className="flex justify-between items-center p-5 border-b border-stone-100">
-          <h3 className="font-serif font-medium text-emerald-950 text-lg tracking-tight text-balance">{title}</h3>
+          <h3 className="font-serif font-medium text-emerald-950 text-lg text-balance">{title}</h3>
           <button
             onClick={onClose}
             aria-label="Close"
@@ -112,11 +112,11 @@ export function ImageLightbox({ src, alt, caption, onClose }) {
 // 16px sa mobile para hindi mag-auto-zoom ang iOS kapag nag-focus sa input.
 export const inputCls = "w-full px-3.5 py-2.5 min-h-11 border border-stone-200/90 rounded-xl text-base sm:text-sm bg-white/80 focus:bg-white focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100/80 outline-none transition-all duration-150 placeholder:text-stone-400";
 
-export const btnPrimary = "inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 bg-emerald-800 hover:bg-emerald-900 active:bg-emerald-950 text-white text-sm font-semibold rounded-xl shadow-[0_8px_18px_rgba(6,95,70,0.22)] hover:-translate-y-px transition-all duration-150";
+export const btnPrimary = "inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 bg-emerald-800 hover:bg-emerald-900 active:bg-emerald-950 text-white text-sm font-medium rounded-xl shadow-[0_8px_18px_rgba(6,95,70,0.22)] hover:-translate-y-px transition-all duration-150";
 
-export const btnDanger = "inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-all duration-150";
+export const btnDanger = "inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-sm font-medium rounded-xl shadow-sm transition-all duration-150";
 
-export const btnSecondary = "inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 border border-stone-200 bg-white/80 hover:bg-white text-stone-700 text-sm font-semibold rounded-xl transition-all duration-150";
+export const btnSecondary = "inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 border border-stone-200 bg-white/80 hover:bg-white text-stone-700 text-sm font-medium rounded-xl transition-all duration-150";
 
 // Shared mobile card primitives. Desktop tables stay as-is; these keep every
 // mobile list consistent and make sure actions are visible without sideways scroll.
@@ -154,7 +154,7 @@ export function MobileFields({ children, className = "" }) {
 export function MobileField({ label, children, wide = false, className = "" }) {
   return (
     <div className={`${wide ? "col-span-2" : ""} ${className}`}>
-      <dt className="text-xs font-semibold uppercase tracking-wider text-stone-400">{label}</dt>
+      <dt className="text-xs font-medium text-stone-400">{label}</dt>
       <dd className="mt-0.5 text-sm text-stone-700 break-words">{children}</dd>
     </div>
   );
@@ -175,7 +175,7 @@ export function Badge({ children, tone = "neutral" }) {
     pending: "bg-blue-100 text-blue-700 ring-1 ring-blue-200",
   };
   return (
-    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${tones[tone] || tones.neutral}`}>
+    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${tones[tone] || tones.neutral}`}>
       {children}
     </span>
   );
@@ -185,7 +185,7 @@ export function SectionCard({ title, icon: Icon, children, action }) {
   return (
     <div className="surface rounded-2xl overflow-hidden">
       <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-100/80 bg-gradient-to-r from-emerald-50/70 to-transparent">
-        <h3 className="font-semibold text-emerald-950 text-base flex items-center gap-2">
+        <h3 className="font-medium text-emerald-950 text-base flex items-center gap-2">
           {Icon && <Icon size={15} className="text-emerald-700" />}
           {title}
         </h3>

@@ -169,7 +169,7 @@ function StyleChips({ activeKey, onSelect }) {
             type="button"
             onClick={() => onSelect(cap.key)}
             aria-pressed={active}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
               active
                 ? "bg-emerald-700 text-white shadow-sm"
                 : "border border-stone-200 bg-white/80 text-stone-600 hover:border-emerald-200 hover:text-emerald-700"
@@ -199,14 +199,14 @@ function SpotlightCard({ person, style, copiedKey, onStyle, onCopy, onViewProfil
         strokeWidth={1.1}
       />
       <div className="relative flex-1">
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
           <Cake size={11} /> Birthday today
         </span>
 
         <div className="mt-3 flex items-start gap-3.5">
           <MemberAvatar member={person} size={64} className="ring-4 ring-white/80 shadow-sm" />
           <div className="min-w-0 flex-1">
-            <h3 className="break-words text-lg font-bold text-emerald-950 text-balance" title={person.name}>{person.name}</h3>
+            <h3 className="break-words text-lg font-semibold text-emerald-950 text-balance" title={person.name}>{person.name}</h3>
             {person.position && (
               <p className="break-words text-xs text-stone-500">{person.position}</p>
             )}
@@ -230,7 +230,7 @@ function SpotlightCard({ person, style, copiedKey, onStyle, onCopy, onViewProfil
         <button
           type="button"
           onClick={() => onCopy(copyKey, text)}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 active:bg-emerald-900"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-800 active:bg-emerald-900"
         >
           {copied ? <Check size={15} /> : <Copy size={15} />}
           {copied ? "Copied!" : "Copy greeting"}
@@ -239,7 +239,7 @@ function SpotlightCard({ person, style, copiedKey, onStyle, onCopy, onViewProfil
           <button
             type="button"
             onClick={() => onViewProfile(person)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-50"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-50"
           >
             View full profile <ArrowUpRight size={14} />
           </button>
@@ -267,9 +267,9 @@ function BirthdayRow({ person, style, copiedKey, onOpen, onCopy }) {
         <MemberAvatar member={person} size={38} />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
-            <p className="min-w-0 break-words text-sm font-semibold text-stone-800" title={person.name}>{person.name}</p>
+            <p className="min-w-0 break-words text-sm font-medium text-stone-800" title={person.name}>{person.name}</p>
             {isToday && (
-              <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-700">
+              <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
                 Today
               </span>
             )}
@@ -277,10 +277,10 @@ function BirthdayRow({ person, style, copiedKey, onOpen, onCopy }) {
           <p className="break-words text-xs text-stone-400">{subtitle}</p>
         </div>
         <div className="shrink-0 text-right tabular-nums">
-          <p className="text-xs font-semibold text-stone-600">{format(person.next, "MMM d")}</p>
+          <p className="text-xs font-medium text-stone-600">{format(person.next, "MMM d")}</p>
           {countdown && (
             <p
-              className={`text-xs ${isToday ? "font-semibold text-amber-600" : "text-stone-400"}`}
+              className={`text-xs ${isToday ? "font-medium text-amber-600" : "text-stone-400"}`}
             >
               {countdown}
             </p>
@@ -478,7 +478,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
         <PageHeader title="Birthday Greetings" subtitle="Add birthdays to member profiles so they show up here." />
         <div className="max-w-xl rounded-xl border border-stone-200 bg-white p-10 text-center">
           <Cake size={32} className="mx-auto mb-3 text-stone-300" />
-          <p className="text-sm font-semibold text-stone-700">No birthdays on record</p>
+          <p className="text-sm font-medium text-stone-700">No birthdays on record</p>
           <p className="mt-1.5 text-xs text-stone-500">
             Add a birthday to member profiles so they automatically show up here with ready-made
             greeting captions.
@@ -530,7 +530,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
       {featured.length > 0 && (
         <section className="mb-6">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-1.5 text-xl font-bold text-emerald-900">
+            <h2 className="flex items-center gap-1.5 text-xl font-semibold text-emerald-900">
               <Cake size={15} className="text-amber-600" /> Today’s Celebrants
             </h2>
             {featured.length > 1 && (
@@ -544,7 +544,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
                 >
                   <ChevronLeft size={15} />
                 </button>
-                <span className="min-w-[42px] text-center text-xs font-semibold text-stone-400 tabular-nums">
+                <span className="min-w-[42px] text-center text-xs font-medium text-stone-400 tabular-nums">
                   {safeTodayIndex + 1} of {featured.length}
                 </span>
                 <button
@@ -615,7 +615,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
             <Cake size={20} className="text-amber-600" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold text-emerald-900">No birthday today</span>
+            <span className="block text-sm font-medium text-emerald-900">No birthday today</span>
             <span className="mt-0.5 block break-words text-xs text-stone-500">
               Next up: {nextUp.name} — {format(nextUp.next, "MMMM d")}
               {nextUpCountdown}
@@ -628,7 +628,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
       {/* ---------- All birthdays ---------- */}
       <section>
         <div className="mb-3">
-          <h2 className="flex items-center gap-1.5 text-xl font-bold text-emerald-900">
+          <h2 className="flex items-center gap-1.5 text-xl font-semibold text-emerald-900">
             <CalendarDays size={15} className="text-emerald-700" /> All Birthdays
           </h2>
           <p className="mt-0.5 text-xs text-stone-400">
@@ -666,12 +666,12 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
         {groups.length === 0 ? (
           <div className="rounded-xl border border-stone-200 bg-white p-8 text-center">
             <Search size={28} className="mx-auto mb-2 text-stone-300" />
-            <p className="text-sm font-semibold text-stone-700">No members found</p>
+            <p className="text-sm font-medium text-stone-700">No members found</p>
             <p className="mt-1 text-xs text-stone-500">Try a different name or clear the search.</p>
             <button
               type="button"
               onClick={() => setSearch("")}
-              className="mt-3 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+              className="mt-3 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100"
             >
               Clear search
             </button>
@@ -705,8 +705,8 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="text-sm font-semibold text-stone-800">{label}</span>
-                      <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-500">
+                      <span className="text-sm font-medium text-stone-800">{label}</span>
+                      <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-500">
                         {group.people.length}
                       </span>
                     </span>
@@ -755,7 +755,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
             <div className="flex shrink-0 items-start gap-3 border-b border-stone-100 px-5 py-4">
               <MemberAvatar member={selected} size={52} />
               <div className="min-w-0 flex-1">
-                <h3 className="break-words text-base font-bold text-emerald-950" title={selected.name}>{selected.name}</h3>
+                <h3 className="break-words text-base font-semibold text-emerald-950" title={selected.name}>{selected.name}</h3>
                 <p className="break-words text-xs text-stone-500">
                   {selected.position || (selected.source === "account" ? "Account" : "Member")}
                 </p>
@@ -778,7 +778,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
               <div className="mb-1.5 flex items-center gap-1.5">
                 <Sparkles size={13} className="text-amber-500" />
-                <p className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                <p className="text-xs font-semibold text-stone-400">
                   Greeting style
                 </p>
               </div>
@@ -799,7 +799,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
                     aria-expanded={detailsOpen}
                     className="flex w-full items-center justify-between gap-2 bg-white px-4 py-3 text-left transition-colors hover:bg-stone-50"
                   >
-                    <span className="flex items-center gap-2 text-sm font-semibold text-stone-700">
+                    <span className="flex items-center gap-2 text-sm font-medium text-stone-700">
                       <UserRound size={15} className="text-emerald-700" /> Details
                     </span>
                     <ChevronDown
@@ -817,7 +817,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
                               <Icon size={14} className="text-emerald-700" />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+                              <p className="text-xs font-medium text-stone-400">
                                 {row.label}
                               </p>
                               <p className="break-words text-sm text-stone-700">{row.value}</p>
@@ -835,7 +835,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
               <button
                 type="button"
                 onClick={() => copyCaption(selectedCopyKey, selectedText)}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 active:bg-emerald-900"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-800 active:bg-emerald-900"
               >
                 {selectedCopied ? <Check size={16} /> : <Copy size={16} />}
                 {selectedCopied ? "Copied!" : "Copy greeting"}
@@ -848,7 +848,7 @@ export function BirthdayGreetings({ members = [], accountBirthdays = [], onViewP
                     setSelected(null);
                     onViewProfile(person);
                   }}
-                  className="mt-2 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50"
+                  className="mt-2 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white text-sm font-medium text-stone-700 transition-colors hover:bg-stone-50"
                 >
                   View full profile <ArrowUpRight size={14} />
                 </button>
