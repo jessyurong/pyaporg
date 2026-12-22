@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { CalendarDays, Check, ChevronRight, ClipboardList } from "lucide-react";
-import { Badge, EmptyState, MobileCard, MobileField, MobileFields, PageHeader, inputCls } from "./ui.jsx";
+import { Badge, EmptyState, MobileCard, MobileField, MobileFields, PageHeader, inputCls } from "./AppUI.jsx";
 import { MemberAvatar } from "./MembersPage.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export function AttendanceSelect({ events, members, attendance, canManage, onSelect, onViewHistory }) {
   const history = events

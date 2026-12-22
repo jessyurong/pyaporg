@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Plus, Trash2, X } from "lucide-react";
-import { URGENCY, getUrgency } from "../constants.js";
-import { PageHeader, btnPrimary, inputCls } from "./ui.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { URGENCY, getUrgency } from "@/constants.js";
+import { PageHeader, btnPrimary, inputCls } from "./AppUI.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export function Announcements({ announcements, isGuest, canPost, onAdd, onDelete }) {
   return (

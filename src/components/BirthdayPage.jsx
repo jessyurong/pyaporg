@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { differenceInCalendarDays, differenceInYears, format } from "date-fns";
 import { MemberAvatar } from "./MembersPage.jsx";
-import { PageHeader } from "./ui.jsx";
+import { PageHeader } from "./AppUI.jsx";
 
 // Mga caption choices — automatic na napapalitan ang pangalan (at age kung kilala).
 // build(firstName, fullName, age) => string

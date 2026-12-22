@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Users, Calendar, Award, Megaphone, Heart, Target, Sparkles, Mail, Phone, MapPin, X, Edit3, ChevronDown } from "lucide-react";
-import { useSubmitLock, submittingCls } from "./hooks/useSubmitLock.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export const DEFAULT_WELCOME = {
   heroTitle: "PYAP – Barangay Samac",

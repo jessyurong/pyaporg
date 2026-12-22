@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Award, Dumbbell, HandHeart, Heart, Medal, Megaphone, Plus, Star, Trash2, Trophy } from "lucide-react";
-import { ModalShell, PageHeader, btnPrimary, inputCls } from "./ui.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { ModalShell, PageHeader, btnPrimary, inputCls } from "./AppUI.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export function Achievements({ members, achievements, onAdd, onDelete }) {
   const withNames = achievements

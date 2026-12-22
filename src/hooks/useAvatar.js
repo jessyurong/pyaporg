@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { compressToSquare, formatBytes, MAX_INPUT_MB } from "../lib/image.js";
+import { compressToSquare, formatBytes, MAX_INPUT_MB } from "@/lib/image.js";
 
 const BUCKET = "avatars";
 

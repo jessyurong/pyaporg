@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { CalendarDays, Camera, Cake, Eye, Medal, Megaphone, Settings, TrendingUp, Users, Wallet, X } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { getUrgency } from "../constants.js";
-import { ImageLightbox, PageHeader, StatCard, btnPrimary, btnSecondary } from "./ui.jsx";
+import { getUrgency } from "@/constants.js";
+import { ImageLightbox, PageHeader, StatCard, btnPrimary, btnSecondary } from "./AppUI.jsx";
 
 // Nakaayos ayon sa display order ng dashboard.
 export const WIDGET_LABELS = {

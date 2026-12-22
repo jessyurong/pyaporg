@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { SNAPSHOT_LIMIT } from "../constants.js";
-import { compressImage, formatBytes, isHeic, isSupportedImage, MAX_INPUT_MB } from "../lib/image.js";
+import { SNAPSHOT_LIMIT } from "@/constants.js";
+import { compressImage, formatBytes, isHeic, isSupportedImage, MAX_INPUT_MB } from "@/lib/image.js";
 
 export function useSnapshots() {
   const [items, setItems] = useState([]);

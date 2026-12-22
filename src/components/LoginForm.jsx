@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Camera, CheckCircle, Eye, EyeOff, KeyRound, UserPlus, X } from "lucide-react";
-import { inputCls, btnPrimary, btnSecondary } from "./ui.jsx";
+import { inputCls, btnPrimary, btnSecondary } from "./AppUI.jsx";
 
 function PasswordField({ name, placeholder = "••••••••", autoComplete, minLength = 6 }) {
   const [show, setShow] = useState(false);

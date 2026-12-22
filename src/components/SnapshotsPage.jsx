@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Camera, Plus, Trash2 } from "lucide-react";
-import { SNAPSHOT_LIMIT } from "../constants.js";
-import { ImageLightbox, ModalShell, PageHeader, btnPrimary, inputCls } from "./ui.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { SNAPSHOT_LIMIT } from "@/constants.js";
+import { ImageLightbox, ModalShell, PageHeader, btnPrimary, inputCls } from "./AppUI.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export function Snapshots({ items, loading, canManage, onAdd, onDelete }) {
   const [preview, setPreview] = useState(null);

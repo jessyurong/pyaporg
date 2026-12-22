@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Award, Cake, Calendar, CalendarDays, Camera, CheckSquare, ChevronRight, Download, FileText, Home, LayoutDashboard, LogOut, Megaphone, Menu, MessageSquare, Settings, ShieldCheck, Sprout, Trophy, Users, UserRound, Wallet, X } from "lucide-react";
-import { LOGO_B64 } from "../constants.js";
+import { LOGO_B64 } from "@/constants.js";
 
 export const NAV = [
   { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },

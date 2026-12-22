@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { CalendarDays, MapPin, Plus, Trash2 } from "lucide-react";
-import { EmptyState, MobileCard, ModalShell, PageHeader, btnPrimary, inputCls } from "./ui.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { EmptyState, MobileCard, ModalShell, PageHeader, btnPrimary, inputCls } from "./AppUI.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export function EventsList({ events, onAdd, onDelete }) {
   return (

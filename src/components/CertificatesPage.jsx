@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Plus, X } from "lucide-react";
-import { ModalShell, PageHeader, btnPrimary, inputCls } from "./ui.jsx";
+import { ModalShell, PageHeader, btnPrimary, inputCls } from "./AppUI.jsx";
 
 export function Certificates({ members, onGenerate, onPreview }) {
   return (

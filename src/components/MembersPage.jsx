@@ -1,8 +1,8 @@
 import React, { useRef, useState } from "react";
 import { ArrowLeft, Cake, CalendarDays, Camera, CheckSquare, ChevronRight, Mail, MapPin, Phone, Plus, Trash2, User } from "lucide-react";
-import { fmtBirthday } from "../lib/utils.js";
-import { Badge, EmptyState, ModalShell, PageHeader, btnPrimary, inputCls } from "./ui.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { fmtBirthday } from "@/lib/app-helpers.js";
+import { Badge, EmptyState, ModalShell, PageHeader, btnPrimary, inputCls } from "./AppUI.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export function MemberAvatar({ member, size = 32, className = "" }) {
   const [failed, setFailed] = useState(false);

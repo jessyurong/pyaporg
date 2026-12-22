@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { Check, Copy, Eye, EyeOff, KeyRound, Lock, ShieldAlert, ShieldCheck, UserCheck, X } from "lucide-react";
-import { GRANTABLE_FEATURES, MANAGED_ROLES, PRESETS, ROLE_LABELS, ROLE_OPTIONS } from "../constants.js";
-import { fmtBirthday } from "../lib/utils.js";
-import { Badge, EmptyState, MobileActions, MobileCard, MobileField, MobileFields, PageHeader, btnPrimary, btnSecondary, inputCls } from "./ui.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { GRANTABLE_FEATURES, MANAGED_ROLES, PRESETS, ROLE_LABELS, ROLE_OPTIONS } from "@/constants.js";
+import { fmtBirthday } from "@/lib/app-helpers.js";
+import { Badge, EmptyState, MobileActions, MobileCard, MobileField, MobileFields, PageHeader, btnPrimary, btnSecondary, inputCls } from "./AppUI.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 function initialsOf(name, email) {
   const source = (name || email || "?").trim();

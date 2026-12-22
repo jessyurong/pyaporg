@@ -1,9 +1,9 @@
 import React, { useRef, useState } from "react";
 import { toast } from "sonner";
 import { CalendarDays, Camera, Mail, MapPin, Pencil, Phone, UserRound } from "lucide-react";
-import { fmtBirthday } from "../lib/utils.js";
+import { fmtBirthday } from "@/lib/app-helpers.js";
 import { MemberAvatar } from "./MembersPage.jsx";
-import { Badge, PageHeader, inputCls } from "./ui.jsx";
+import { Badge, PageHeader, inputCls } from "./AppUI.jsx";
 
 // Sariling profile screen — makikita ng LAHAT ng naka-login.
 // Dito pwedeng mag-add/palit ng profile photo at i-edit ang sariling info

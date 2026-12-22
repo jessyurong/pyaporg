@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { Medal, Trophy } from "lucide-react";
-import { PageHeader, StatCard } from "./ui.jsx";
+import { PageHeader, StatCard } from "./AppUI.jsx";
 import { MemberAvatar } from "./MembersPage.jsx";
 
 // Kulay ng attendance rate — >=80% emerald, 50-79% amber, <50% rose.

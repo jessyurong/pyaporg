@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 // @ts-expect-error - JSX module without types
-import App from "../pyap/App.jsx";
+import App from "@/app/App.jsx";
 
 export const Route = createFileRoute("/")({
   head: () => ({

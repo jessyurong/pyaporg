@@ -1,8 +1,8 @@
 import React from "react";
 import { Banknote, Download, Heart, Sprout } from "lucide-react";
-import Welcome from "../Welcome.jsx";
-import { downloadBlob, downloadCSV, todayStr } from "../lib/utils.js";
-import { ModalShell, PageHeader } from "./ui.jsx";
+import Welcome from "@/app/Welcome.jsx";
+import { downloadBlob, downloadCSV, todayStr } from "@/lib/app-helpers.js";
+import { ModalShell, PageHeader } from "./AppUI.jsx";
 
 export function BackupExport({ members, events, attendance, attendanceNotes, finance, achievements, announcements, suggestions, snapshots }) {
   const memberName = (id) => members.find((m) => m.id === id)?.name || "—";

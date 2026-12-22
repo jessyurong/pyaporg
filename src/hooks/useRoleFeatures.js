@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { GRANTABLE_FEATURES } from "../constants.js";
+import { GRANTABLE_FEATURES } from "@/constants.js";
 
 export function useRoleFeatures(active) {
   const [extras, setExtras] = useState({});

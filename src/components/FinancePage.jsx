@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Banknote, Plus, Trash2 } from "lucide-react";
-import { Badge, EmptyState, MobileCard, ModalShell, PageHeader, StatCard, btnPrimary, inputCls } from "./ui.jsx";
-import { useSubmitLock, submittingCls } from "../hooks/useSubmitLock.jsx";
+import { Badge, EmptyState, MobileCard, ModalShell, PageHeader, StatCard, btnPrimary, inputCls } from "./AppUI.jsx";
+import { useSubmitLock, submittingCls } from "@/hooks/useSubmitLock.js";
 
 export function Finance({ finance, onAdd, onDelete }) {
   const income = finance.filter(f => f.type === "income").reduce((s, f) => s + f.amount, 0);
