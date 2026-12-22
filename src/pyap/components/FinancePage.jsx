@@ -33,7 +33,7 @@ export function Finance({ finance, onAdd, onDelete }) {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-base font-bold text-stone-800">₱{f.amount}</p>
+                <p className="text-base font-bold text-stone-800 tabular-nums">₱{f.amount}</p>
                 <Badge tone={f.type === "income" ? "active" : "inactive"}>{f.type}</Badge>
               </div>
               <p className="text-sm text-stone-600 break-words mt-0.5">{f.category || "Uncategorized"}</p>
@@ -59,7 +59,7 @@ export function Finance({ finance, onAdd, onDelete }) {
           <tbody>{finance.map(f => (
             <tr key={f.id} className="border-t border-stone-100">
               <td className="p-3"><Badge tone={f.type === "income" ? "active" : "inactive"}>{f.type}</Badge></td>
-              <td className="p-3">{f.category}</td><td className="p-3">₱{f.amount}</td><td className="p-3 text-stone-500">{f.date}</td>
+              <td className="p-3">{f.category}</td><td className="p-3 tabular-nums">₱{f.amount}</td><td className="p-3 text-stone-500">{f.date}</td>
               <td className="p-3">{onDelete && <button onClick={() => onDelete(f.id)} aria-label={`Delete ${f.category || "finance entry"}`} className="text-rose-600"><Trash2 size={14} /></button>}</td>
             </tr>
           ))}</tbody>

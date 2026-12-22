@@ -59,10 +59,10 @@ function EventRow({ event }) {
     <div className="rounded-lg border border-stone-100 bg-stone-50/70 p-2.5">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-semibold text-stone-800 break-words">{event.title}</p>
-        <span className="text-[10px] text-stone-400 shrink-0 pt-0.5">{event._d ? format(event._d, "MMM d") : ""}</span>
+        <span className="text-xs text-stone-400 shrink-0 pt-0.5 tabular-nums">{event._d ? format(event._d, "MMM d") : ""}</span>
       </div>
       {event.location && (
-        <p className="text-[11px] text-stone-500 mt-1 flex items-center gap-1">
+        <p className="text-xs text-stone-500 mt-1 flex items-center gap-1">
           <MapPin size={11} className="shrink-0" /> {event.location}
         </p>
       )}
@@ -137,9 +137,9 @@ export function EventCalendar({ events = [] }) {
             <button onClick={goPrev} aria-label="Previous month" className="p-1.5 rounded-lg hover:bg-white/10 transition-colors">
               <ChevronLeft size={18} />
             </button>
-            <h2 className="font-bold text-sm">{format(viewMonth, "MMMM yyyy")}</h2>
+            <h2 className="font-bold text-base sm:text-lg">{format(viewMonth, "MMMM yyyy")}</h2>
             <div className="flex items-center gap-1">
-              <button onClick={goToday} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+              <button onClick={goToday} className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
                 Today
               </button>
               <button onClick={goNext} aria-label="Next month" className="p-1.5 rounded-lg hover:bg-white/10 transition-colors">
@@ -152,7 +152,7 @@ export function EventCalendar({ events = [] }) {
             {/* Day headers */}
             <div className="grid grid-cols-7 bg-emerald-50 text-emerald-900">
               {WEEKDAYS.map((d) => (
-                <div key={d} className="py-1.5 sm:py-2 text-center text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide">
+                <div key={d} className="py-1.5 sm:py-2 text-center text-xs font-semibold uppercase tracking-wider">
                   {d}
                 </div>
               ))}
@@ -173,7 +173,7 @@ export function EventCalendar({ events = [] }) {
                     className={`min-h-[52px] sm:min-h-[64px] xl:min-h-[88px] bg-white p-1 sm:p-1.5 text-left flex flex-col gap-0.5 sm:gap-1 transition-colors hover:bg-stone-50 ${isSelected ? "ring-2 ring-inset ring-emerald-500" : ""}`}
                   >
                     <span
-                      className={`w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-full text-[11px] sm:text-xs font-semibold ${
+                      className={`w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-full text-xs font-semibold tabular-nums ${
                         isToday(day) ? "bg-emerald-600 text-white" : inMonth ? "text-stone-700" : "text-stone-300"
                       }`}
                     >
@@ -183,12 +183,12 @@ export function EventCalendar({ events = [] }) {
                     {/* Desktop: full event pills. Mobile/tablet: compact dots. */}
                     <div className={`hidden xl:block space-y-1 ${inMonth ? "" : "opacity-50"}`}>
                       {dayEvents.slice(0, 2).map((e) => (
-                        <div key={e.id} className={`truncate rounded border px-1.5 py-0.5 text-[10px] font-medium ${pillColor(e)}`}>
+                        <div key={e.id} title={e.title} className={`truncate rounded border px-1.5 py-0.5 text-xs font-medium ${pillColor(e)}`}>
                           {e.title}
                         </div>
                       ))}
                       {dayEvents.length > 2 && (
-                        <div className="pl-1 text-[10px] font-semibold text-stone-500">+{dayEvents.length - 2} more</div>
+                        <div className="pl-1 text-xs font-semibold text-stone-500">+{dayEvents.length - 2} more</div>
                       )}
                     </div>
                     <div className={`flex xl:hidden flex-wrap gap-0.5 pt-0.5 ${inMonth ? "" : "opacity-40"}`}>
@@ -201,13 +201,13 @@ export function EventCalendar({ events = [] }) {
               })}
             </div>
           </div>
-          <p className="xl:hidden mt-2 text-[11px] text-stone-400">Dots mark event days. Tap a day to see the details below.</p>
+          <p className="xl:hidden mt-2 text-xs text-stone-400">Dots mark event days. Tap a day to see the details below.</p>
         </div>
 
         {/* Side panel */}
         <aside className="space-y-4">
           <div className="bg-white rounded-xl border border-stone-200 p-4">
-            <h3 className="text-sm font-bold text-emerald-900 mb-3 flex items-center gap-1.5">
+            <h3 className="text-base font-bold text-emerald-900 mb-3 flex items-center gap-1.5">
               <CalendarDays size={14} />
               {selectedDay ? format(selectedDay, "EEEE, MMM d") : "Selected Day"}
             </h3>
@@ -221,7 +221,7 @@ export function EventCalendar({ events = [] }) {
           </div>
 
           <div className="bg-white rounded-xl border border-stone-200 p-4">
-            <h3 className="text-sm font-bold text-emerald-900 mb-3">
+            <h3 className="text-base font-bold text-emerald-900 mb-3">
               Events this month <span className="text-stone-400 font-semibold">({monthEvents.length})</span>
             </h3>
             {monthEvents.length === 0 && <p className="text-xs text-stone-500">Walang event sa {format(viewMonth, "MMMM yyyy")}.</p>}

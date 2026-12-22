@@ -31,9 +31,9 @@ function PasswordField({ name, placeholder = "••••••••", autoCom
 function Field({ label, hint, children }) {
   return (
     <label className="block text-left">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{label}</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">{label}</span>
       <div className="mt-1.5">{children}</div>
-      {hint ? <p className="mt-1 text-[11px] text-stone-400">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-stone-400">{hint}</p> : null}
     </label>
   );
 }
@@ -42,23 +42,23 @@ export function LoginDetailsCard({ email, password }) {
   return (
     <div className="text-left">
       <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 uppercase tracking-wide mb-2.5">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-2.5">
           <KeyRound size={13} /> Your Login Details
         </div>
         <div className="space-y-2.5 text-sm">
           <div>
-            <div className="text-[11px] text-stone-500">Email</div>
+            <div className="text-xs text-stone-500">Email</div>
             <div className="font-semibold text-emerald-950 break-all">{email}</div>
           </div>
           <div>
-            <div className="text-[11px] text-stone-500">Password</div>
+            <div className="text-xs text-stone-500">Password</div>
             <div className="font-mono font-semibold text-emerald-950 break-all">{password}</div>
           </div>
         </div>
       </div>
       <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-2xl p-3.5 mt-3 flex items-start gap-2.5">
         <Camera size={15} className="mt-0.5 shrink-0" />
-        <span><b>Screenshot this now</b> so you won't forget your email and password — you will use these to log in after the leaders approve your account. Keep them private and don't share them with others.</span>
+        <span><b>Screenshot this now</b> so you won’t forget your email and password — you will use these to log in after the leaders approve your account. Keep them private and don’t share them with others.</span>
       </div>
     </div>
   );
@@ -72,18 +72,18 @@ export function LoginModal({ logo, error, busy, onSubmit, onClose, onRequestClic
           <button type="button" onClick={onClose} className="pointer-events-auto -mt-1 -mr-1 w-9 h-9 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400 hover:text-stone-700" aria-label="Close"><X size={18} /></button>
         </div>
         <img src={logo} alt="PYAP Samac Logo" className="w-16 h-16 mx-auto mb-4 rounded-2xl ring-1 ring-emerald-100 bg-emerald-50 p-1" />
-        <h1 className="font-serif text-2xl font-medium text-emerald-950">Welcome back</h1>
+        <h1 className="page-title">Welcome back</h1>
         <p className="text-xs text-stone-500 mt-1 mb-6">Sign in to your PYAP Samac account.</p>
 
         {error && <div className="bg-rose-50 text-rose-700 text-xs rounded-xl p-2.5 mb-4 text-left">{error}</div>}
 
         <form onSubmit={onSubmit} className="space-y-3 text-left" autoComplete="off">
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">Email</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">Email</span>
             <input name="email" type="email" placeholder="you@email.com" required autoComplete="email" className={`${inputCls} mt-1`} />
           </label>
           <label className="block">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">Password</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">Password</span>
             <div className="mt-1">
               <PasswordField name="password" autoComplete="current-password" />
             </div>
@@ -93,7 +93,7 @@ export function LoginModal({ logo, error, busy, onSubmit, onClose, onRequestClic
           </button>
         </form>
 
-        <p className="text-[11px] text-stone-400 mt-3 leading-relaxed">
+        <p className="text-xs text-stone-400 mt-3 leading-relaxed">
           Nakalimutan ang password? I-contact ang superadmin para ma-reset.
         </p>
 
@@ -119,7 +119,7 @@ export function RequestAccountModal({ error, busy, done, onSubmit, onClose }) {
               {done ? <CheckCircle size={20} /> : <UserPlus size={20} />}
             </div>
             <div className="min-w-0">
-              <h1 className="font-serif text-[1.65rem] leading-tight font-medium text-emerald-950">{done ? "Request Sent" : "Request Access"}</h1>
+              <h1 className="page-title">{done ? "Request Sent" : "Request Access"}</h1>
               <p className="text-xs text-stone-500 mt-1 leading-relaxed">
                 {done
                   ? "Please confirm your email, then log in. Wait for a leader to approve your account."
@@ -142,19 +142,19 @@ export function RequestAccountModal({ error, busy, done, onSubmit, onClose }) {
             <div className="px-5 sm:px-6 py-4 overflow-y-auto space-y-4 text-left">
               {error && <div className="bg-rose-50 text-rose-700 text-xs rounded-xl p-2.5 text-left">{error}</div>}
               <div className="space-y-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-800/70">Account</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800/70">Account</p>
                 <Field label="Full name">
                   <input name="requestName" type="text" placeholder="Juan Dela Cruz" required className={inputCls} />
                 </Field>
                 <Field label="Email">
                   <input name="requestEmail" type="email" placeholder="you@email.com" required autoComplete="email" className={inputCls} />
                 </Field>
-                <Field label="Password" hint="At least 6 characters. Save this — you'll need it after approval.">
+                <Field label="Password" hint="At least 6 characters. Save this — you’ll need it after approval.">
                   <PasswordField name="requestPassword" autoComplete="new-password" />
                 </Field>
               </div>
               <div className="space-y-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-800/70">Profile</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800/70">Profile</p>
                 <div className="grid grid-cols-2 gap-3">
                   <Field label="Age">
                     <input name="requestAge" type="number" placeholder="18" required min="10" className={inputCls} />

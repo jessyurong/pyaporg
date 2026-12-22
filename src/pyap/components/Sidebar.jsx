@@ -67,8 +67,8 @@ export function Sidebar({ featureAccess, screen, isGuest, displayName, role, ava
         <div className="flex items-center gap-2.5 min-w-0">
           <img src={LOGO_B64} alt="" className="w-9 h-9 rounded-xl bg-white/10 p-0.5 shrink-0" />
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold tracking-tight">PYAP Samac</h2>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-emerald-200/55">Barangay Chapter</p>
+            <h2 className="text-base font-semibold tracking-tight">PYAP Samac</h2>
+            <p className="text-xs uppercase tracking-[0.16em] text-emerald-200/55">Barangay Chapter</p>
           </div>
         </div>
         {closeOnClick && (
@@ -90,8 +90,8 @@ export function Sidebar({ featureAccess, screen, isGuest, displayName, role, ava
             <>
               <SidebarAvatar key={avatarUrl || "initials"} src={avatarUrl} name={displayName} initial={initial} />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold truncate">{isGuest ? "Guest Mode" : displayName}</p>
-                {!isGuest && <p className="text-[10px] text-emerald-200/60 capitalize truncate">{role}</p>}
+                <p className="text-xs font-semibold truncate" title={isGuest ? "Guest Mode" : displayName}>{isGuest ? "Guest Mode" : displayName}</p>
+                {!isGuest && <p className="text-xs text-emerald-200/60 capitalize truncate" title={role}>{role}</p>}
               </div>
               {canOpenProfile && <ChevronRight size={14} className="text-emerald-200/50 shrink-0" />}
             </>
@@ -118,7 +118,7 @@ export function Sidebar({ featureAccess, screen, isGuest, displayName, role, ava
       <nav className="flex-1 overflow-y-auto px-2.5 pb-2">
         {groups.map(g => (
           <div key={g.label}>
-            <p className="px-3 pt-4 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200/35">{g.label}</p>
+            <p className="px-3 pt-4 pb-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200/35">{g.label}</p>
             {g.items.map(n => {
               const Icon = n.icon;
               const badgeCount = n.key === "suggestions" ? suggestionCount
@@ -138,9 +138,9 @@ export function Sidebar({ featureAccess, screen, isGuest, displayName, role, ava
                   }`}
                 >
                   <Icon size={16} className={`shrink-0 ${isActive ? "text-emerald-800" : "opacity-80"}`} />
-                  <span className="flex-1 text-left truncate">{n.label}</span>
+                  <span className="flex-1 text-left truncate" title={n.label}>{n.label}</span>
                   {badgeCount > 0 && (
-                    <span className={`ml-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold shadow-sm ${isActive ? "bg-rose-500 text-white" : "bg-rose-500 text-white"}`}>{badgeCount}</span>
+                    <span className={`ml-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-xs font-bold shadow-sm ${isActive ? "bg-rose-500 text-white" : "bg-rose-500 text-white"}`}>{badgeCount}</span>
                   )}
                 </button>
               );
@@ -162,7 +162,7 @@ export function Sidebar({ featureAccess, screen, isGuest, displayName, role, ava
         >
           <LogOut size={16} className="shrink-0 opacity-90" /> Logout
         </button>
-        <div className="pt-3 pb-1 text-[10px] tracking-wide text-emerald-200/35 text-center">Developed by Jessie</div>
+        <div className="pt-3 pb-1 text-xs tracking-wide text-emerald-200/35 text-center">Developed by Jessie</div>
       </div>
     </>
   );

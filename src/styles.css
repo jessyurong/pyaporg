@@ -170,15 +170,17 @@
     font-size: 1.7rem;
     font-weight: 650;
     line-height: 1.15;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
     color: oklch(0.32 0.07 155);
   }
 
   .page-subtitle {
     margin-top: 0.35rem;
-    max-width: 38rem;
+    max-width: 32rem;
     font-size: 0.9rem;
     line-height: 1.5;
+    text-wrap: pretty;
     color: oklch(0.5 0.03 155);
   }
 

@@ -137,7 +137,7 @@ export function AttendanceReport({ members = [], events = [], attendance = {}, a
               <div className="min-w-0">
                 <p className="font-semibold text-emerald-950 break-words">{r.memberName}</p>
                 <p className="text-xs text-stone-500 mt-0.5 break-words">{r.eventTitle}</p>
-                <p className="text-[11px] text-stone-400 mt-0.5">{r.date || "No date"}</p>
+                <p className="text-xs text-stone-400 mt-0.5">{r.date || "No date"}</p>
               </div>
               <Badge tone={r.status}>{statusLabel(r.status)}</Badge>
             </div>
@@ -188,7 +188,7 @@ export function AttendanceReport({ members = [], events = [], attendance = {}, a
         </table>
       </div>
 
-      <p className="text-[11px] text-stone-400 mt-2">
+      <p className="text-xs text-stone-400 mt-2">
         {rows.length} record{rows.length === 1 ? "" : "s"} sa view na ito — Overall Present Rate = present ÷ lahat ng records.
       </p>
     </div>

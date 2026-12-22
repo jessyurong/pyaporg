@@ -70,7 +70,7 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
         </table>
       </div>
 
-      <h3 className="font-semibold text-emerald-900 text-sm mb-3 flex items-center gap-1.5"><ClipboardList size={14} /> Attendance History</h3>
+      <h3 className="font-semibold text-emerald-900 text-base mb-3 flex items-center gap-1.5"><ClipboardList size={14} /> Attendance History</h3>
       {history.length === 0 ? (
         <p className="text-sm text-stone-400">No attendance recorded yet.</p>
       ) : (
@@ -86,10 +86,10 @@ export function AttendanceSelect({ events, members, attendance, canManage, onSel
                   <ChevronRight size={18} className="text-stone-300 shrink-0" />
                 </div>
                 <div className="mt-3 grid grid-cols-4 gap-1 text-center">
-                  <div><p className="text-[10px] text-stone-400">Present</p><Badge tone="present">{h.present}</Badge></div>
-                  <div><p className="text-[10px] text-stone-400">Absent</p><Badge tone="absent">{h.absent}</Badge></div>
-                  <div><p className="text-[10px] text-stone-400">Excused</p><Badge tone="excused">{h.excused}</Badge></div>
-                  <div><p className="text-[10px] text-stone-400">Rate</p><p className="text-sm font-bold text-emerald-700">{h.rate}%</p></div>
+                  <div><p className="text-xs text-stone-400">Present</p><Badge tone="present">{h.present}</Badge></div>
+                  <div><p className="text-xs text-stone-400">Absent</p><Badge tone="absent">{h.absent}</Badge></div>
+                  <div><p className="text-xs text-stone-400">Excused</p><Badge tone="excused">{h.excused}</Badge></div>
+                  <div><p className="text-xs text-stone-400">Rate</p><p className="text-sm font-bold text-emerald-700">{h.rate}%</p></div>
                 </div>
               </MobileCard>
             ))}
@@ -130,8 +130,8 @@ export function AttendanceHistoryDetail({ event, members, record, noteRecord, on
   return (
     <div>
       <button onClick={onBack} className="text-sm text-emerald-700 mb-4 block">&larr; Back to Attendance History</button>
-      <h1 className="text-lg font-bold text-emerald-900 mb-1">{event.title}</h1>
-      <p className="text-xs text-stone-500 mb-4">{event.date} — {presentCount}/{members.length} present ({rate}%)</p>
+      <h1 className="page-title mb-1 break-words">{event.title}</h1>
+      <p className="text-xs text-stone-500 mb-4 tabular-nums">{event.date} — {presentCount}/{members.length} present ({rate}%)</p>
 
       <div className="lg:hidden grid gap-3">
         {rows.map((r) => (
@@ -211,8 +211,8 @@ export function AttendanceMark({ event, members, record, noteRecord, onBack, onS
   return (
     <div className="pb-24 lg:pb-0">
       <button onClick={onBack} className="min-h-10 text-sm text-emerald-700 mb-3 block">&larr; Back</button>
-      <h1 className="text-lg font-bold text-emerald-900 mb-1 break-words">Attendance: {event.title} ({event.date})</h1>
-      <p className="text-xs text-stone-500 mb-4">{presentCount}/{total} marked present ({rate}%)</p>
+      <h1 className="page-title mb-1 break-words">Attendance: {event.title} ({event.date})</h1>
+      <p className="text-xs text-stone-500 mb-4 tabular-nums">{presentCount}/{total} marked present ({rate}%)</p>
 
       <div className="grid grid-cols-2 gap-2 mb-3 sm:flex">
         <button onClick={() => markAll("present")} className="min-h-11 text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg hover:bg-emerald-100">Mark All Present</button>
@@ -302,8 +302,8 @@ export function AttendanceMark({ event, members, record, noteRecord, onBack, onS
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-stone-700">{presentCount}/{total} present</p>
-                <p className="text-[10px] text-stone-400">{rate}% attendance rate</p>
+                <p className="text-xs font-semibold text-stone-700 tabular-nums">{presentCount}/{total} present</p>
+                <p className="text-xs text-stone-400 tabular-nums">{rate}% attendance rate</p>
               </div>
               <button
                 onClick={handleSave}

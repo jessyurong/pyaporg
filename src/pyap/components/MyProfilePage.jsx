@@ -96,11 +96,11 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
           <p className="text-sm text-stone-500 mt-0.5">
             {member.position || "Member"} — <Badge tone={member.status}>{member.status}</Badge>
           </p>
-          <p className="text-[11px] text-stone-400 mt-1.5">
+          <p className="text-xs text-stone-400 mt-1.5">
             {photoBusy ? "Uploading photo…" : "Tap the camera icon to add o palitan ang profile photo mo."}
           </p>
           {!photoBusy && member.avatarUrl && (
-            <button type="button" onClick={onPhotoRemove} className="text-[11px] text-rose-600 hover:underline mt-0.5">
+            <button type="button" onClick={onPhotoRemove} className="text-xs text-rose-600 hover:underline mt-0.5">
               Remove photo
             </button>
           )}
@@ -125,7 +125,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
           <div className="space-y-3 mt-3">
             {fields.map((f) => (
               <div key={f.key}>
-                <label className="block text-[11px] font-semibold text-stone-500 mb-1">{f.label}</label>
+                <label className="block text-xs font-semibold text-stone-500 mb-1">{f.label}</label>
                 <input
                   className={inputCls}
                   type={f.type}
@@ -135,7 +135,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
                 />
               </div>
             ))}
-            <p className="text-[11px] text-stone-400">Position at status ay pinamamahalaan ng mga leaders — hindi mababago dito.</p>
+            <p className="text-xs text-stone-400">Position at status ay pinamamahalaan ng mga leaders — hindi mababago dito.</p>
             <div className="flex gap-2 pt-1">
               <button
                 type="button"
@@ -169,7 +169,7 @@ export function MyProfile({ member, accountName, accountEmail, photoBusy = false
             <p className="flex items-start gap-2 text-stone-600">
               <MapPin size={13} className="text-stone-400 mt-0.5 shrink-0" /> {member.address || "—"}
             </p>
-            <p className="text-[11px] text-stone-400 pt-1">Nag-member since {member.joined || "—"}</p>
+            <p className="text-xs text-stone-400 pt-1">Nag-member since {member.joined || "—"}</p>
           </div>
         )}
       </div>

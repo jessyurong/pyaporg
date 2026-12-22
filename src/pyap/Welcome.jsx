@@ -72,7 +72,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
             <img src={logo} alt="PYAP Samac" className="w-9 h-9 rounded-xl" />
             <div className="leading-tight">
               <div className="text-sm font-semibold text-emerald-950 tracking-tight">PYAP</div>
-              <div className="text-[10px] uppercase tracking-[0.16em] text-stone-500 -mt-0.5">Barangay Samac</div>
+              <div className="text-xs uppercase tracking-[0.16em] text-stone-500 -mt-0.5">Barangay Samac</div>
             </div>
           </div>
           <nav className="hidden md:flex items-center gap-7 text-sm text-stone-600">
@@ -127,8 +127,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
         <div className="relative z-10 max-w-6xl mx-auto px-5 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
           <img src={logo} alt="PYAP Samac Logo" className="w-24 h-24 md:w-28 md:h-28 mx-auto mb-6 rounded-3xl bg-white/10 p-2 ring-1 ring-white/20 shadow-2xl" />
           <p className="text-xs md:text-sm uppercase tracking-[0.28em] text-amber-200/90 mb-3">{content.heroTagline}</p>
-          <h1 className="font-serif text-4xl md:text-6xl font-medium leading-[1.08] max-w-3xl mx-auto">{content.heroTitle}</h1>
-          <p className="mt-6 text-sm md:text-base text-emerald-50/90 max-w-2xl mx-auto leading-relaxed">
+          <h1 className="font-serif text-4xl md:text-6xl font-medium leading-[1.08] max-w-3xl mx-auto text-balance">{content.heroTitle}</h1>
+          <p className="mt-6 text-base text-emerald-50/90 max-w-xl mx-auto leading-relaxed text-pretty">
             {content.heroSubtitle}
           </p>
           <div className="mt-9 flex flex-wrap gap-3 justify-center">
@@ -166,8 +166,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <Reveal from="left">
             <span className="text-xs uppercase tracking-[0.2em] text-emerald-700 font-semibold">About PYAP Samac</span>
-            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight">{content.aboutTitle}</h2>
-            <p className="mt-5 text-sm md:text-base text-stone-600 leading-relaxed whitespace-pre-line">
+            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight text-balance">{content.aboutTitle}</h2>
+            <p className="mt-5 text-base text-stone-600 leading-relaxed whitespace-pre-line text-pretty">
               {content.aboutBody}
             </p>
           </Reveal>
@@ -194,8 +194,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
               <div className="w-11 h-11 rounded-2xl bg-emerald-800 text-white flex items-center justify-center mb-4">
                 <Target size={20} />
               </div>
-              <h3 className="font-serif text-2xl font-medium text-emerald-950">Our Mission</h3>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed whitespace-pre-line">{content.mission}</p>
+              <h3 className="font-serif text-2xl font-medium text-emerald-950 text-balance">Our Mission</h3>
+              <p className="mt-3 text-base text-stone-600 leading-relaxed whitespace-pre-line text-pretty">{content.mission}</p>
             </div>
           </Reveal>
           <Reveal from="right" delay={120}>
@@ -203,8 +203,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
               <div className="w-11 h-11 rounded-2xl bg-emerald-800 text-white flex items-center justify-center mb-4">
                 <Sparkles size={20} />
               </div>
-              <h3 className="font-serif text-2xl font-medium text-emerald-950">Our Vision</h3>
-              <p className="mt-3 text-sm text-stone-600 leading-relaxed whitespace-pre-line">{content.vision}</p>
+              <h3 className="font-serif text-2xl font-medium text-emerald-950 text-balance">Our Vision</h3>
+              <p className="mt-3 text-base text-stone-600 leading-relaxed whitespace-pre-line text-pretty">{content.vision}</p>
             </div>
           </Reveal>
         </div>
@@ -214,7 +214,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
       <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
         <Reveal className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs uppercase tracking-[0.2em] text-emerald-700 font-semibold">Core Values</span>
-          <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight">What We Stand For</h2>
+          <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight text-balance">What We Stand For</h2>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-5">
           {content.values.map((v, i) => (
@@ -223,8 +223,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center mb-4">
                 <Heart size={18} />
               </div>
-              <h4 className="font-serif text-xl font-medium text-emerald-950">{v.title}</h4>
-              <p className="mt-2 text-sm text-stone-600 leading-relaxed">{v.desc}</p>
+              <h3 className="font-serif text-xl font-medium text-emerald-950">{v.title}</h3>
+              <p className="mt-2 text-base text-stone-600 leading-relaxed text-pretty">{v.desc}</p>
             </div>
             </Reveal>
           ))}
@@ -236,8 +236,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
         <div className="max-w-6xl mx-auto px-5 py-16 md:py-20">
           <Reveal className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs uppercase tracking-[0.2em] text-emerald-700 font-semibold">Our Programs</span>
-            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight">What We Do</h2>
-            <p className="mt-3 text-sm text-stone-600">Programs and activities that bring our youth together and uplift the barangay.</p>
+            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium text-emerald-950 tracking-tight text-balance">What We Do</h2>
+            <p className="mt-3 text-base text-stone-600 text-pretty">Programs and activities that bring our youth together and uplift the barangay.</p>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {content.activities.map((a, i) => {
@@ -248,8 +248,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
                   <div className="w-11 h-11 rounded-2xl bg-emerald-800 text-white flex items-center justify-center mb-4">
                     <Icon size={19} />
                   </div>
-                  <h4 className="font-bold text-emerald-900 text-sm">{a.title}</h4>
-                  <p className="mt-2 text-xs text-stone-600 leading-relaxed">{a.desc}</p>
+                  <h3 className="font-semibold text-emerald-950 text-base">{a.title}</h3>
+                  <p className="mt-2 text-base text-stone-600 leading-relaxed text-pretty">{a.desc}</p>
                 </div>
                 </Reveal>
               );
@@ -263,8 +263,8 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
         <Reveal from="scale">
         <div className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white rounded-[2rem] p-10 md:p-14 text-center shadow-xl overflow-hidden relative">
           <div className="absolute inset-0 opacity-30 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 80% 20%, rgba(251,191,36,0.35), transparent 40%)" }} />
-          <h2 className="relative font-serif text-3xl md:text-4xl font-medium">{content.ctaTitle}</h2>
-          <p className="relative mt-4 text-sm md:text-base text-emerald-50/90 max-w-2xl mx-auto leading-relaxed">{content.ctaBody}</p>
+          <h2 className="relative font-serif text-3xl md:text-4xl font-medium text-balance">{content.ctaTitle}</h2>
+          <p className="relative mt-4 text-base text-emerald-50/90 max-w-xl mx-auto leading-relaxed text-pretty">{content.ctaBody}</p>
           <div className="relative mt-7 flex flex-wrap gap-3 justify-center">
             <button
               onClick={onLoginClick}
@@ -292,7 +292,7 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
               <img src={logo} alt="PYAP" className="w-10 h-10" />
               <div>
                 <div className="font-bold">PYAP Samac</div>
-                <div className="text-[11px] text-emerald-200/70">Pag-asa Youth Association</div>
+                <div className="text-xs text-emerald-200/70">Pag-asa Youth Association</div>
               </div>
             </div>
             <p className="text-xs text-emerald-100/70 mt-4 leading-relaxed">
@@ -320,14 +320,14 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
                 rel="noreferrer"
                 className="mt-3 inline-flex items-center gap-2 text-sm text-emerald-100 hover:text-white"
               >
-                <span className="w-4 h-4 rounded-sm bg-emerald-300 text-emerald-900 text-[10px] font-bold flex items-center justify-center">f</span> {content.contactFB}
+                <span className="w-4 h-4 rounded-sm bg-emerald-300 text-emerald-900 text-xs font-bold flex items-center justify-center">f</span> {content.contactFB}
               </a>
             )}
           </div>
           </Reveal>
         </div>
         <div className="border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-5 py-4 text-[11px] text-emerald-200/70 flex flex-wrap justify-between gap-2">
+          <div className="max-w-6xl mx-auto px-5 py-4 text-xs text-emerald-200/70 flex flex-wrap justify-between gap-2">
             <span>© {new Date().getFullYear()} PYAP – Barangay Samac. All rights reserved.</span>
             <span>Developed by Jessie</span>
           </div>
@@ -429,7 +429,7 @@ function StatBox({ big, small }) {
   return (
     <div className="surface rounded-2xl px-4 py-5 text-center">
       <div className="font-serif text-base font-medium text-emerald-950">{big}</div>
-      <div className="text-[11px] text-stone-500 mt-1">{small}</div>
+      <div className="text-xs text-stone-500 mt-1">{small}</div>
     </div>
   );
 }
@@ -458,12 +458,12 @@ function EditWelcomeModal({ content, onClose, onSave }) {
 
   const Field = ({ label, children }) => (
     <label className="block">
-      <span className="block text-[11px] font-semibold uppercase tracking-wide text-stone-500 mb-1">{label}</span>
+      <span className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">{label}</span>
       {children}
     </label>
   );
 
-  const inputCls = "w-full px-3 py-2 border border-stone-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500";
+  const inputCls = "w-full px-3 py-2 border border-stone-200 rounded-lg text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500";
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">

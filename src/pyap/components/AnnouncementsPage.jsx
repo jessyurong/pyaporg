@@ -19,8 +19,8 @@ export function Announcements({ announcements, isGuest, canPost, onAdd, onDelete
             <div className="flex justify-between items-start gap-3">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <div className="text-[11px] text-stone-400">{a.date}</div>
-                  <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${u.badge}`}>
+                  <div className="text-xs text-stone-400">{a.date}</div>
+                  <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${u.badge}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${u.dot}`}></span>{u.label}
                   </span>
                 </div>
@@ -79,13 +79,13 @@ export function AnnounceFormModal({ onClose, onSave }) {
             </button>
           </div>
           <div>
-            <div className="text-[11px] uppercase tracking-wide text-stone-400 font-semibold mb-2">Live Preview</div>
+            <div className="text-xs uppercase tracking-wider text-stone-400 font-semibold mb-2">Live Preview</div>
             <div className={`rounded-xl border-l-4 ${u.border} ${u.bg} p-4`}>
               <div className="flex items-center justify-between mb-2">
-                <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full ${u.badge}`}>
+                <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${u.badge}`}>
                   <span className={`inline-block w-1.5 h-1.5 rounded-full ${u.dot} mr-1 align-middle`}></span>{u.label}
                 </span>
-                <span className="text-[10px] text-stone-400">{new Date().toISOString().slice(0, 10)}</span>
+                <span className="text-xs text-stone-400">{new Date().toISOString().slice(0, 10)}</span>
               </div>
               <div className="font-bold text-stone-900 text-sm mb-1">{f.title || "Announcement title"}</div>
               <div className="text-xs text-stone-600 whitespace-pre-wrap">{f.content || "Your message will appear here…"}</div>

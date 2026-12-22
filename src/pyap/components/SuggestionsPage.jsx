@@ -49,8 +49,8 @@ export function Suggestions({ canRead = false, suggestions, loading, onSubmit, o
         <div className="bg-white rounded-xl border border-stone-200 p-5 max-w-lg">
           {sent && <div className="bg-emerald-50 text-emerald-700 text-sm rounded-lg p-2.5 mb-3">Salamat! Naipadala na ang suggestion mo.</div>}
           {error && <div className="bg-rose-50 text-rose-700 text-sm rounded-lg p-2.5 mb-3">{error}</div>}
-          <textarea className={inputCls} rows={4} placeholder="Isulat ang iyong suggestion o feedback..." value={msg} onChange={e => setMsg(e.target.value)} />
-          <p className="text-[11px] text-stone-400 mt-2">Sa pag-send, sumasang-ayon ka sa aming Policy of Use — bawal ang bastos, mapanira, o hindi kaaya-ayang nilalaman.</p>
+          <textarea className={inputCls} rows={4} placeholder="Isulat ang iyong suggestion o feedback…" value={msg} onChange={e => setMsg(e.target.value)} />
+          <p className="text-xs text-stone-400 mt-2">Sa pag-send, sumasang-ayon ka sa aming Policy of Use — bawal ang bastos, mapanira, o hindi kaaya-ayang nilalaman.</p>
           <button
             onClick={handleSend}
             disabled={busy}
@@ -78,7 +78,7 @@ export function Suggestions({ canRead = false, suggestions, loading, onSubmit, o
         suggestions.map(s => (
           <div key={s.id} className="bg-white rounded-xl border border-stone-200 p-4 mb-3 flex justify-between items-start gap-3">
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] text-stone-400 mb-1">{s.date} • {s.isAnonymous ? "Anonymous (Guest)" : (s.submitterName || "Member")}</div>
+              <div className="text-xs text-stone-400 mb-1">{s.date} • {s.isAnonymous ? "Anonymous (Guest)" : (s.submitterName || "Member")}</div>
               <p className="text-sm text-stone-700 break-words">{s.message}</p>
             </div>
             <button onClick={() => onDelete(s.id)} aria-label="Delete suggestion" className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-rose-600 hover:bg-rose-50 flex-shrink-0"><Trash2 size={16} /></button>

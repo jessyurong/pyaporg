@@ -39,7 +39,7 @@ const PODIUM = {
 };
 
 function YouChip() {
-  return <span className="text-[9px] font-bold bg-emerald-600 text-white rounded-full px-1.5 py-0.5 align-middle">You</span>;
+  return <span className="text-xs font-bold bg-emerald-600 text-white rounded-full px-1.5 py-0.5 align-middle">You</span>;
 }
 
 function Podium({ row, place, isMe }) {
@@ -50,11 +50,15 @@ function Podium({ row, place, isMe }) {
       <div className={`rounded-full ring-2 ring-offset-2 ring-offset-white ${cfg.ring} mb-1.5`}>
         <MemberAvatar member={row.member} size={cfg.avatar} />
       </div>
-      <p className="w-full truncate px-0.5 text-center text-xs font-bold text-stone-800">
+      <p className="w-full break-words px-0.5 text-center text-xs font-bold leading-snug text-stone-800" title={row.member.name}>
         {row.member.name} {isMe && <YouChip />}
       </p>
-      {row.member.position && <p className="w-full truncate px-0.5 text-center text-[10px] text-stone-400">{row.member.position}</p>}
-      <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${rateTone(row.rate)}`}>{row.rate}%</span>
+      {row.member.position && (
+        <p className="w-full break-words px-0.5 text-center text-xs leading-snug text-stone-400" title={row.member.position}>
+          {row.member.position}
+        </p>
+      )}
+      <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${rateTone(row.rate)}`}>{row.rate}%</span>
       <div className={`mt-2 w-full ${cfg.height} rounded-t-lg ${cfg.block} flex items-center justify-center`}>
         <span className={`${cfg.num} font-extrabold text-white/95`}>{place}</span>
       </div>
@@ -162,14 +166,14 @@ export function Leaderboard({ members = [], events = [], attendance = {}, curren
                 </span>
                 <MemberAvatar member={r.member} size={34} />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-stone-800 truncate">
+                  <p className="text-sm font-medium text-stone-800 break-words">
                     {r.member.name} {isMe && <YouChip />}
                   </p>
-                  {r.member.position && <p className="text-[11px] text-stone-400 truncate">{r.member.position}</p>}
+                  {r.member.position && <p className="text-xs text-stone-400 break-words">{r.member.position}</p>}
                 </div>
-                <div className="text-right shrink-0">
-                  <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${rateTone(r.rate)}`}>{r.rate}%</span>
-                  <p className="text-[10px] text-stone-400 mt-0.5">
+                <div className="text-right shrink-0 tabular-nums">
+                  <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${rateTone(r.rate)}`}>{r.rate}%</span>
+                  <p className="text-xs text-stone-400 mt-0.5">
                     {r.present}/{r.total} present
                   </p>
                 </div>
@@ -185,7 +189,7 @@ export function Leaderboard({ members = [], events = [], attendance = {}, curren
         </div>
       )}
 
-      <p className="text-[11px] text-stone-400 mt-2">
+      <p className="text-xs text-stone-400 mt-2">
         Present = bilang ng recorded events kung saan "present" ang member. Rate = present ÷ {recordedEventIds.length} recorded event
         {recordedEventIds.length === 1 ? "" : "s"}.
       </p>
@@ -196,7 +200,7 @@ export function Leaderboard({ members = [], events = [], attendance = {}, curren
           <div className="bg-emerald-900 text-white rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-2 shadow-lg">
             <MemberAvatar member={me.member} size={24} />
             <span className="text-xs font-bold">You</span>
-            <span className="text-[11px] font-semibold text-emerald-200">
+            <span className="text-xs font-semibold text-emerald-200 tabular-nums">
               #{myRank + 1} · {me.rate}%
             </span>
           </div>

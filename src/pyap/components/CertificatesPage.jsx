@@ -44,7 +44,7 @@ export function CertPreviewModal({ cert, onClose }) {
           <h1 className="text-lg sm:text-xl font-bold text-emerald-900 tracking-wide break-words">CERTIFICATE OF {cert.type.toUpperCase()}</h1>
           <p className="text-xs text-stone-500 mt-1">Pag-asa Youth Association of the Philippines — Barangay Samac</p>
           <p className="text-sm mt-6">This certificate is proudly presented to</p>
-          <div className="text-xl sm:text-2xl font-serif text-amber-600 border-b-2 border-stone-200 inline-block max-w-full px-3 sm:px-4 py-2 my-4 break-words">{cert.member?.name}</div>
+          <div className="text-xl sm:text-2xl font-serif font-medium text-amber-600 border-b-2 border-stone-200 inline-block max-w-full px-3 sm:px-4 py-2 my-4 break-words">{cert.member?.name}</div>
           <p className="text-xs text-stone-600">in recognition of their valuable contribution to the organization.</p>
           <div className="flex justify-around gap-3 mt-8 sm:mt-10 text-xs text-stone-500">
             <div>_____________<br />President</div>

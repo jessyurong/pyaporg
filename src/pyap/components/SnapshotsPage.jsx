@@ -49,7 +49,7 @@ export function Snapshots({ items, loading, canManage, onAdd, onDelete }) {
                 <img src={s.url} alt={s.title || s.album || "Snapshot"} className="w-full h-40 object-cover bg-stone-100 transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />
               </button>
               {s.album && (
-                <span className="absolute top-2 left-2 bg-black/50 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">{s.album}</span>
+                <span className="absolute top-2 left-2 bg-black/50 text-white text-xs font-semibold px-2 py-0.5 rounded-full">{s.album}</span>
               )}
               {canManage && (
                 <button
@@ -61,8 +61,8 @@ export function Snapshots({ items, loading, canManage, onAdd, onDelete }) {
                 </button>
               )}
               <div className="p-3">
-                <div className="text-sm font-semibold text-emerald-900 truncate">{s.title || s.album || "Snapshot"}</div>
-                <div className="text-[11px] text-stone-400 mt-0.5">{s.createdAt}</div>
+                <div className="text-sm font-semibold text-emerald-900 break-words" title={s.title || s.album || "Snapshot"}>{s.title || s.album || "Snapshot"}</div>
+                <div className="text-xs text-stone-400 mt-0.5">{s.createdAt}</div>
               </div>
             </div>
           ))}
@@ -102,11 +102,11 @@ export function SnapshotUploadModal({ onClose, onSave, remaining }) {
             }}
             className="w-full text-sm text-stone-500 file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:text-xs file:cursor-pointer border border-stone-200 rounded-lg p-2"
           />
-          <div className="text-[11px] text-stone-400 mt-1.5">
+          <div className="text-xs text-stone-400 mt-1.5">
             {Math.max(0, slots - files.length)} slot{slots - files.length === 1 ? "" : "s"} left (limit: {SNAPSHOT_LIMIT}). Photos are auto-compressed before upload to keep the file size small.
           </div>
           {files.length > 0 && (
-            <div className="text-[11px] text-stone-400 mt-1">{files.length} photo{files.length > 1 ? "s" : ""} selected: {files.map((f) => f.name).join(", ")}</div>
+            <div className="text-xs text-stone-400 mt-1">{files.length} photo{files.length > 1 ? "s" : ""} selected: {files.map((f) => f.name).join(", ")}</div>
           )}
         </div>
         <input className={inputCls} placeholder="Title / caption (optional)" value={title} onChange={(e) => setTitle(e.target.value)} />
