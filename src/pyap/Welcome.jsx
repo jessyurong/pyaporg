@@ -36,7 +36,6 @@ const iconMap = { users: Users, calendar: Calendar, award: Award, megaphone: Meg
 
 export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onGuestClick, onRequestClick, onSave }) {
   const [editing, setEditing] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const heroGlow = useRef(null);
 
   const scrollTo = (id) => {
@@ -47,8 +46,6 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
       if (!reduce && heroGlow.current) {
         heroGlow.current.style.transform = `translate3d(0, ${Math.min(window.scrollY, 480) * 0.22}px, 0)`;
       }
@@ -60,12 +57,6 @@ export default function Welcome({ content, logo, isSuperAdmin, onLoginClick, onG
 
   return (
     <div className="min-h-screen w-full app-shell text-stone-800 font-sans">
-      <div className="fixed top-0 left-0 right-0 z-50 h-[3px] pointer-events-none" aria-hidden="true">
-        <div
-          className="h-full origin-left bg-gradient-to-r from-emerald-700 via-emerald-500 to-amber-300"
-          style={{ width: `${scrollProgress * 100}%` }}
-        />
-      </div>
       <header className="sticky top-0 z-30 bg-white/75 backdrop-blur-xl border-b border-emerald-900/8">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-5 py-3">
           <div className="flex items-center gap-2.5">
